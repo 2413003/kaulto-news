@@ -75,11 +75,11 @@
   .grid {
     /*
      * The tallest the lead's picture may be, so its headline stays on the first
-     * screen of a short window. 20rem is what sits around the picture there:
+     * screen of a short window. 20.5rem is what sits around the picture there:
      * the masthead above, the label and headline beneath. In rem, because all
      * of that grows with the reader's text.
      */
-    --lead-media-max: max(320px, calc(100svb - 20rem - var(--ribbon-note-h, 0rem)));
+    --lead-media-max: max(320px, calc(100svb - 20.5rem - var(--ribbon-note-h, 0rem)));
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--gutter);
   }

@@ -87,14 +87,49 @@
   }
 }
 
+/* Whose figures these are: the last thing in the row, set like a cell so it scrolls with them on a phone. */
+.credit {
+  flex: none;
+  display: grid;
+  align-content: center;
+  min-block-size: 48px;
+  padding-inline: 14px;
+  border-inline-start: 1px solid var(--rule);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.by {
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.by a {
+  text-decoration: underline;
+  text-decoration-color: var(--ink-3);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* No vendor answered: the ribbon keeps its height and says so in a sentence. */
+.quiet {
+  display: flex;
+  align-items: center;
+  min-block-size: 48px;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  line-height: 1.38;
+}
+
 /*
- * Small laptops up: the six share the row in equal cells. A cell never shrinks
- * below its figures, so with enlarged text the row scrolls rather than collides.
+ * Small laptops up: the cells share the row equally, however many there are,
+ * and the credit takes only its own width. A cell never shrinks below its
+ * figures, so with enlarged text the row scrolls rather than collides.
  */
 @media (width >= 64em) {
   .list {
     display: grid;
-    grid-template-columns: repeat(6, minmax(max-content, 1fr));
+    grid-template-columns: repeat(var(--cells, 6), minmax(max-content, 1fr)) max-content;
     margin-inline: -6px;
     padding-inline: 0;
   }
@@ -106,26 +141,8 @@
   .cell:last-child .link {
     padding-inline-end: 6px;
   }
-}
 
-/* Desktop: one line a cell. */
-@media (width >= 85em) {
-  .link {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    min-block-size: 0;
-    block-size: 40px;
-    padding-inline: 14px;
-    line-height: 40px;
-  }
-
-  .name {
-    font-size: 0.75rem;
-    line-height: inherit;
-  }
-
-  .figures {
-    line-height: inherit;
+  .credit {
+    padding-inline: 10px 6px;
   }
 }

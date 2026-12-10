@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
+import { formatValue } from "@/lib/charts";
 import type { ChartSeries } from "./LineChart";
 import styles from "./LineChart.module.css";
 
@@ -10,6 +11,9 @@ interface ChartHoverProps {
   series: readonly ChartSeries[];
   highlight: string;
   domain: readonly [min: number, max: number];
+  /** As the chart prints its values: decimals and unit. */
+  digits: number;
+  suffix: string;
 }
 
 /** About a month of trading days: the step for Page Up and Page Down. */
@@ -25,8 +29,9 @@ const PAGE = 21;
  * read-out, so screen readers pass the keys through and announce each day's
  * figures without a separate live region.
  */
-export function ChartHover({ labels, series, highlight, domain }: ChartHoverProps) {
+export function ChartHover({ labels, series, highlight, domain, digits, suffix }: ChartHoverProps) {
   const [index, setIndex] = useState<number | null>(null);
+  const format = (v: number) => formatValue(v, digits, suffix);
   const last = labels.length - 1;
 
   const fromPointer = (event: PointerEvent<HTMLDivElement>) => {
@@ -48,6 +53,17 @@ export function ChartHover({ labels, series, highlight, domain }: ChartHoverProp
     event.preventDefault();
   };
 
+  // A read-out shown by hovering must close without moving the pointer away.
+  const open = index !== null;
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") setIndex(null);
+    };
+    document.addEventListener("keydown", close);
+    return () => document.removeEventListener("keydown", close);
+  }, [open]);
+
   const ranked = (at: number) =>
     [...series].map((s) => ({ name: s.name, value: s.values[at] })).sort((a, b) => b.value - a.value);
 
@@ -56,7 +72,7 @@ export function ChartHover({ labels, series, highlight, domain }: ChartHoverProp
   const toPct = (v: number) => (1 - (v - domain[0]) / (domain[1] - domain[0])) * 100;
   const rows = index === null ? [] : ranked(index);
   const valueText = `${labels[shown]}: ${ranked(shown)
-    .map((row) => `${row.name} ${row.value.toFixed(1)}`)
+    .map((row) => `${row.name} ${format(row.value)}`)
     .join(", ")}`;
 
   return (
@@ -79,6 +95,8 @@ export function ChartHover({ labels, series, highlight, domain }: ChartHoverProp
       onFocus={(event) => {
         if (event.currentTarget.matches(":focus-visible")) setIndex((current) => current ?? last);
       }}
+      // A touch that turns into a scroll is not a choice of day.
+      onPointerCancel={() => setIndex(null)}
       onBlur={() => setIndex(null)}
       onKeyDown={fromKey}
     >
@@ -103,7 +121,7 @@ export function ChartHover({ labels, series, highlight, domain }: ChartHoverProp
             {rows.map((row) => (
               <span key={row.name} className={styles.tooltipRow}>
                 <span className={row.name === highlight ? styles.keyLead : styles.key} />
-                <b>{row.value.toFixed(1)}</b>
+                <b>{format(row.value)}</b>
                 <span>{row.name}</span>
               </span>
             ))}

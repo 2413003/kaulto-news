@@ -186,7 +186,10 @@
   top: 8px;
   z-index: 2;
   display: grid;
-  gap: 4px;
+  /* Key, value, name: one grid for every row, so the values line up at any width ("4.93%"). */
+  grid-template-columns: 14px max-content auto;
+  align-items: center;
+  gap: 4px 8px;
   padding: 10px 12px;
   border: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
   border-radius: var(--radius-control);
@@ -207,15 +210,13 @@
 }
 
 .tooltipTitle {
+  grid-column: 1 / -1;
   font-size: 12px;
   font-weight: 600;
 }
 
 .tooltipRow {
-  display: grid;
-  grid-template-columns: 14px 5ch auto;
-  align-items: center;
-  column-gap: 8px;
+  display: contents;
 }
 
 .tooltipRow b {
@@ -310,6 +311,29 @@
 
   .endLabels {
     min-width: 8ch;
+  }
+}
+
+/*
+  Phone-width plots: every third month, and the read-out moves above the plot,
+  pinned to its start, since beside the crosshair it would run off the screen.
+*/
+@container (width < 400px) {
+  .xTick[data-minor]:not([data-sparse]) {
+    visibility: visible;
+  }
+
+  .xTick[data-sparse] {
+    visibility: hidden;
+  }
+
+  .tooltip,
+  .tooltip[data-side] {
+    top: auto;
+    bottom: calc(100% + 8px);
+    left: 0 !important;
+    transform: none;
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--ink) 12%, transparent);
   }
 }
 

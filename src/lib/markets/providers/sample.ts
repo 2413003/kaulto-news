@@ -10,8 +10,12 @@ const FIGURES: Record<InstrumentId, { last: number; previousClose: number; yearS
   ftse: { last: 9214.05, previousClose: 9230.67, yearStart: 8453.3, seed: 23 },
   sxxp: { last: 571.42, previousClose: 569.94, yearStart: 524.2, seed: 37 },
   nky: { last: 46380.12, previousClose: 45902.73, yearStart: 39879.7, seed: 41 },
+  us2y: { last: 3.52, previousClose: 3.54, yearStart: 4.25, seed: 47 },
   us10y: { last: 4.18, previousClose: 4.21, yearStart: 4.57, seed: 53 },
+  us30y: { last: 4.81, previousClose: 4.8, yearStart: 4.79, seed: 59 },
   eurusd: { last: 1.1642, previousClose: 1.1628, yearStart: 1.0355, seed: 67 },
+  eurgbp: { last: 0.8711, previousClose: 0.8702, yearStart: 0.8272, seed: 61 },
+  eurjpy: { last: 176.42, previousClose: 175.9, yearStart: 162.8, seed: 73 },
   brent: { last: 68.4, previousClose: 68.98, yearStart: 74.64, seed: 71 },
   gold: { last: 3912.5, previousClose: 3888.01, yearStart: 2624.5, seed: 83 },
 };

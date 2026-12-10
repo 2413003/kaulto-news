@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { formatAsOf, formatSigned, quoteView } from "../src/lib/markets/format";
+import { formatAsOf, formatDay, formatSigned, isDay, quoteView } from "../src/lib/markets/format";
 import { spec } from "../src/lib/markets/instruments";
 
 const at = Date.UTC(2026, 11, 10, 16, 32);
@@ -70,12 +70,25 @@ test("signed numbers never print a negative zero", () => {
   assert.equal(formatSigned(-1234.5, 2), "−1,234.50");
 });
 
-test("the time is London's, with its zone, in winter and in summer", () => {
-  assert.equal(formatAsOf(Date.UTC(2026, 11, 10, 16, 32), Date.UTC(2026, 11, 10, 16, 40)), "16:32 GMT");
-  assert.equal(formatAsOf(Date.UTC(2026, 6, 10, 15, 32), Date.UTC(2026, 6, 10, 15, 40)), "16:32 BST");
+test("the time is London's, with its zone and its day, in winter and in summer", () => {
+  assert.equal(formatAsOf(Date.UTC(2026, 11, 10, 16, 32)), "16:32 GMT, Thu 10 Dec");
+  assert.equal(formatAsOf(Date.UTC(2026, 6, 10, 15, 32)), "16:32 BST, Fri 10 Jul");
+  // Friday's New York close is Friday's in London too; a late-evening price in summer falls on London's next day.
+  assert.equal(formatAsOf(Date.UTC(2026, 11, 4, 21, 0)), "21:00 GMT, Fri 4 Dec");
+  assert.equal(formatAsOf(Date.UTC(2026, 6, 10, 23, 30)), "00:30 BST, Sat 11 Jul");
 });
 
-test("a time from an earlier day says which day", () => {
-  // Friday's New York close, read on Sunday.
-  assert.equal(formatAsOf(Date.UTC(2026, 11, 4, 21, 0), Date.UTC(2026, 11, 6, 9, 0)), "21:00 GMT, Fri 4 Dec");
+test("a calendar day is read as written, wherever the server is", () => {
+  assert.equal(formatDay("2026-12-10"), "Thu 10 Dec");
+  assert.equal(formatDay("2027-01-01"), "Fri 1 Jan");
+  assert.equal(isDay("2026-12-10"), true);
+  assert.equal(isDay("2026-02-30"), false);
+  assert.equal(isDay("10 Dec 2026"), false);
+  assert.equal(isDay(undefined), false);
+});
+
+test("a row can carry the name its vendor's instrument needs", () => {
+  const view = quoteView(spec("brent"), { id: "brent", last: 68.4, previousClose: 68.98, time: 1 }, "Brent spot");
+  assert.equal(view.name, "Brent spot");
+  assert.equal(view.spoken, "Brent spot, $68.40, down 0.84 per cent");
 });

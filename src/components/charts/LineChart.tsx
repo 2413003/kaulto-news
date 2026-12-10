@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { linePath, niceTicks, seriesToPoints, spreadLabels } from "@/lib/charts";
+import { formatValue, linePath, niceTicks, seriesToPoints, spreadLabels, tickLabels } from "@/lib/charts";
 import { ChartHover } from "./ChartHover";
 import styles from "./LineChart.module.css";
 
@@ -23,6 +23,10 @@ interface LineChartProps {
   highlight: string;
   /** The table view: a few rows of the same data. */
   table: readonly { label: string; values: readonly number[] }[];
+  /** Decimals for every printed value: 1 for an index level, 2 for a yield. */
+  digits?: number;
+  /** Unit after every printed value, such as "%". The axis states its unit in the note. */
+  suffix?: string;
   className?: string;
 }
 
@@ -34,10 +38,23 @@ const VIEW_H = 1000;
  * scale); every label is HTML positioned by percentage, so type stays the same size
  * at any width instead of shrinking with the drawing.
  */
-export function LineChart({ title, note, labels, series, ticks: xTicks, highlight, table, className }: LineChartProps) {
+export function LineChart({
+  title,
+  note,
+  labels,
+  series,
+  ticks: xTicks,
+  highlight,
+  table,
+  digits = 1,
+  suffix = "",
+  className,
+}: LineChartProps) {
   const titleId = useId();
+  const format = (v: number) => formatValue(v, digits, suffix);
   const all = series.flatMap((s) => s.values);
   const ticks = niceTicks(Math.min(...all), Math.max(...all), 4);
+  const tickText = tickLabels(ticks);
   const domain = [ticks[0], ticks[ticks.length - 1]] as const;
   const lastIndex = Math.max(1, labels.length - 1);
   const toPct = (v: number) => (1 - (v - domain[0]) / (domain[1] - domain[0])) * 100;
@@ -57,14 +74,14 @@ export function LineChart({ title, note, labels, series, ticks: xTicks, highligh
   const paintOrder = [...drawn].sort((a, b) => Number(a.emphasised) - Number(b.emphasised));
 
   const widestLabel = drawn
-    .map((s) => `${s.name} ${s.values[s.values.length - 1].toFixed(1)}`)
+    .map((s) => `${s.name} ${format(s.values[s.values.length - 1])}`)
     .reduce((a, b) => (b.length > a.length ? b : a), "");
 
-  const widestTick = ticks.map(String).reduce((a, b) => (b.length > a.length ? b : a), "");
+  const widestTick = tickText.reduce((a, b) => (b.length > a.length ? b : a), "");
 
   const lead = drawn.find((s) => s.emphasised) ?? drawn[0];
   const summary = `${title}. ${drawn
-    .map((s) => `${s.name} ended at ${s.values[s.values.length - 1].toFixed(1)}`)
+    .map((s) => `${s.name} ended at ${format(s.values[s.values.length - 1])}`)
     .join(", ")}.`;
 
   return (
@@ -77,9 +94,9 @@ export function LineChart({ title, note, labels, series, ticks: xTicks, highligh
 
         <div className={styles.yAxis} aria-hidden="true">
           <span className={styles.ySizer}>{widestTick}</span>
-          {ticks.map((t) => (
+          {ticks.map((t, i) => (
             <span key={t} className={styles.yTick} style={{ top: `${toPct(t)}%` }}>
-              {t}
+              {tickText[i]}
             </span>
           ))}
         </div>
@@ -113,7 +130,14 @@ export function LineChart({ title, note, labels, series, ticks: xTicks, highligh
               aria-hidden="true"
             />
           ))}
-          <ChartHover labels={labels} series={series} highlight={lead.name} domain={domain} />
+          <ChartHover
+            labels={labels}
+            series={series}
+            highlight={lead.name}
+            domain={domain}
+            digits={digits}
+            suffix={suffix}
+          />
         </div>
 
         <div className={styles.endLabels} aria-hidden="true">
@@ -125,7 +149,7 @@ export function LineChart({ title, note, labels, series, ticks: xTicks, highligh
               className={s.emphasised ? styles.endLabelLead : styles.endLabel}
               style={{ top: `${s.labelTop}%` }}
             >
-              {s.name} <b>{s.values[s.values.length - 1].toFixed(1)}</b>
+              {s.name} <b>{format(s.values[s.values.length - 1])}</b>
             </span>
           ))}
         </div>
@@ -136,7 +160,9 @@ export function LineChart({ title, note, labels, series, ticks: xTicks, highligh
               key={tick.at}
               className={styles.xTick}
               style={{ left: `${(tick.at / lastIndex) * 100}%` }}
+              // Narrow plots name every other month; the narrowest, every third.
               data-minor={i % 2 === 1 ? "" : undefined}
+              data-sparse={i % 3 !== 0 ? "" : undefined}
             >
               {tick.label}
             </span>
@@ -166,7 +192,7 @@ export function LineChart({ title, note, labels, series, ticks: xTicks, highligh
                 <tr key={row.label}>
                   <th scope="row">{row.label}</th>
                   {series.map((s, i) => (
-                    <td key={s.name}>{row.values[i].toFixed(1)}</td>
+                    <td key={s.name}>{format(row.values[i])}</td>
                   ))}
                 </tr>
               ))}

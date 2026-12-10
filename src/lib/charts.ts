@@ -46,6 +46,23 @@ export function niceTicks(min: number, max: number, target = 4): number[] {
 }
 
 /**
+ * One number as a chart prints it everywhere (end labels, read-out, table,
+ * spoken summary): a fixed count of decimals, a true minus sign, then the unit.
+ */
+export function formatValue(value: number, digits = 1, suffix = ""): string {
+  const text = value.toFixed(digits);
+  // "-0.0" is not a value anyone should read.
+  const signed = Number(text) === 0 ? (0).toFixed(digits) : text.replace(/^-/, "−");
+  return `${signed}${suffix}`;
+}
+
+/** Axis tick labels with the same number of decimals, so 4 sits as 4.0 between 3.5 and 4.5. */
+export function tickLabels(ticks: readonly number[]): string[] {
+  const decimals = Math.max(0, ...ticks.map((t) => (String(t).split(".")[1] ?? "").length));
+  return ticks.map((t) => formatValue(t, Math.min(decimals, 4)));
+}
+
+/**
  * Push label positions apart so neighbours keep at least `gap` between them,
  * staying inside [min, max]. Input order is preserved in the result.
  */

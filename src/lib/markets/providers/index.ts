@@ -1,17 +1,32 @@
 import type { MarketDataProvider } from "../types";
+import { ecb } from "./ecb";
 import { fmp } from "./fmp";
 import { sampleProvider } from "./sample";
+import { treasury } from "./treasury";
 import { twelveData } from "./twelvedata";
 
 /**
- * Every vendor the page can read from, by the name used in
- * MARKET_DATA_PROVIDERS. Each entry returns its adapter, or null when its key
- * is not set. Keys are read here by name, on the server, and go nowhere else.
+ * Every source the page can read from, by the name used in
+ * MARKET_DATA_PROVIDERS. The two official feeds need no key. The commercial
+ * vendors each read theirs from the environment by name, on the server; it is
+ * sent to the vendor in a header and goes nowhere else.
  */
-const VENDORS: Record<string, () => MarketDataProvider | null> = {
-  twelvedata: () => (process.env.TWELVE_DATA_API_KEY ? twelveData(process.env.TWELVE_DATA_API_KEY) : null),
-  fmp: () => (process.env.FMP_API_KEY ? fmp(process.env.FMP_API_KEY) : null),
+const VENDORS: Record<string, { key?: string; make: (key: string) => MarketDataProvider }> = {
+  treasury: { make: treasury },
+  ecb: { make: ecb },
+  twelvedata: { key: "TWELVE_DATA_API_KEY", make: twelveData },
+  fmp: { key: "FMP_API_KEY", make: fmp },
 };
+
+/**
+ * One adapter per vendor and key for the life of the server: an adapter keeps
+ * what it has learnt (a symbol's identity, a feed already downloaded), which a
+ * fresh one on every refresh would throw away.
+ */
+const made = new Map<string, MarketDataProvider>();
+
+/** A key as a vendor issues it: visible ASCII, no spaces. Anything else is a paste gone wrong, and is never used or logged. */
+const KEY_SHAPE = /^[\x21-\x7e]+$/;
 
 export interface ProviderSetup {
   /** off: nothing asked for. sample: made-up figures, asked for by name. live: at least one vendor is ready. */
@@ -38,19 +53,28 @@ export function providerSetup(): ProviderSetup {
 
   const providers: MarketDataProvider[] = [];
   const problems: string[] = [];
-  for (const name of names) {
+  for (const name of new Set(names)) {
     if (name === "sample") {
       problems.push("sample: ignored, because sample figures are never mixed with a real vendor's");
       continue;
     }
     const vendor = VENDORS[name];
     if (!vendor) {
-      problems.push(`${name}: not a vendor this site knows (known: ${Object.keys(VENDORS).join(", ") || "none"})`);
+      problems.push(`${name}: not a vendor this site knows (known: ${Object.keys(VENDORS).join(", ")})`);
       continue;
     }
-    const provider = vendor();
-    if (provider) providers.push(provider);
-    else problems.push(`${name}: its API key is not set`);
+    const key = vendor.key ? (process.env[vendor.key] ?? "").trim() : "";
+    if (vendor.key && !key) {
+      problems.push(`${name}: ${vendor.key} is not set`);
+      continue;
+    }
+    if (vendor.key && !KEY_SHAPE.test(key)) {
+      problems.push(`${name}: ${vendor.key} holds something that is not an API key (it has spaces, line breaks or other characters no key has)`);
+      continue;
+    }
+    const id = `${name}:${key}`;
+    if (!made.has(id)) made.set(id, vendor.make(key));
+    providers.push(made.get(id)!);
   }
 
   return { mode: providers.length > 0 ? "live" : "off", providers, problems };

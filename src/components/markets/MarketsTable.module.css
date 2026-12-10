@@ -61,6 +61,11 @@
   border-block: 1px solid var(--rule);
 }
 
+/* Where the table stood a moment ago: about its height (a heading, its rows, the note), so nothing below moves. */
+.kept {
+  min-block-size: calc(var(--rows, 0) * 45px + 5.5rem);
+}
+
 /* An instrument with no price: a dash, set back, so it does not read as a figure. */
 .none {
   color: var(--ink-3);

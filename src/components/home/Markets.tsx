@@ -14,9 +14,10 @@ interface MarketsProps {
 }
 
 /**
- * Markets as standing furniture: the year so far for the big share indices,
- * drawn from their daily closes, beside the table of the day's prices, and
- * under them the two stories that explain the moves.
+ * Markets as standing furniture: the year so far, drawn from daily closes,
+ * beside the table of the day's figures, and under them the two stories that
+ * explain the moves. The chart compares the big share indices where a vendor
+ * supplies them, and otherwise shows Treasury yields.
  *
  * Nothing here is invented. If the closes could not be fetched there is no
  * chart and the stories take its place beside the table; with no data vendor
@@ -55,6 +56,8 @@ export function Markets({ status, history, stories }: MarketsProps) {
                   ticks={chart.ticks}
                   highlight={chart.highlight}
                   table={chart.table}
+                  digits={chart.digits}
+                  suffix={chart.suffix}
                   className={styles.figure}
                 />
               </div>

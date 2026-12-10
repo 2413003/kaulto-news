@@ -10,7 +10,19 @@
  * a later refresh can never disagree about how a figure is written.
  */
 
-export type InstrumentId = "spx" | "ftse" | "sxxp" | "nky" | "us10y" | "eurusd" | "brent" | "gold";
+export type InstrumentId =
+  | "spx"
+  | "ftse"
+  | "sxxp"
+  | "nky"
+  | "us2y"
+  | "us10y"
+  | "us30y"
+  | "eurusd"
+  | "eurgbp"
+  | "eurjpy"
+  | "brent"
+  | "gold";
 
 export type InstrumentKind = "index" | "yield" | "fx" | "commodity";
 
@@ -32,14 +44,22 @@ export interface InstrumentSpec {
   plausible: readonly [min: number, max: number];
 }
 
-/** One instrument's latest price, as a provider reports it. */
+/**
+ * One instrument's latest price, as a provider reports it. A price struck
+ * during the day carries its `time`; a figure published once a day (a central
+ * bank's reference rate, the Treasury's yield curve) has no time of day and
+ * carries the `day` it is for instead. Exactly one of the two is set: nothing
+ * here ever invents a time for a figure that has none.
+ */
 export interface Quote {
   id: InstrumentId;
   last: number;
   /** The previous session's close: the day's move is measured from it. */
   previousClose: number;
   /** When the price was struck, in milliseconds since the epoch. */
-  time: number;
+  time?: number;
+  /** The calendar day a once-a-day figure is for, YYYY-MM-DD. */
+  day?: string;
 }
 
 /** One session's close. `date` is the market's own calendar day, YYYY-MM-DD. */
@@ -53,6 +73,10 @@ export interface ProviderSource {
   label: string;
   /** Where the credit links, if the vendor asks for a link. */
   href?: string;
+  /** A shorter name for the ribbon's credit, where the full one is long: "US Treasury". */
+  short?: string;
+  /** The whole credit, where the vendor asks for particular words: "Data provided by Twelve Data". Used when it is the only source. */
+  credit?: string;
 }
 
 /**
@@ -64,14 +88,34 @@ export interface MarketDataProvider {
   /** The name used in MARKET_DATA_PROVIDERS. */
   key: string;
   source: ProviderSource;
-  /** How far behind the market the vendor's prices run, as it should be printed; null for real time. */
+  /** How far behind the market the vendor's prices run, as it should be printed; absent for real time. */
   delay: Partial<Record<InstrumentKind, string>>;
+  /**
+   * What the vendor's once-a-day figures are, as the note names them:
+   * "Treasury daily par yields". Printed with the day they are for.
+   */
+  daily?: Partial<Record<InstrumentKind, string>>;
+  /**
+   * The name to print where the vendor's instrument is one of several things
+   * traded under one name: "Brent spot", "Brent crude future". Two vendors
+   * stand in for each other only where these agree.
+   */
+  names?: Partial<Record<InstrumentId, string>>;
+  /** One sentence the vendor's terms ask for, printed after the note whenever its figures are shown. */
+  caveat?: string;
   /** The instruments this vendor can price. */
   supports(id: InstrumentId): boolean;
-  quotes(ids: readonly InstrumentId[], signal: AbortSignal): Promise<Quote[]>;
+  /**
+   * Latest prices. An instrument the vendor cannot price this time is simply
+   * left out; `explain` may be called with the reason, for the server log.
+   */
+  quotes(ids: readonly InstrumentId[], signal: AbortSignal, explain?: Explain): Promise<Quote[]>;
   /** Daily closes from `from` (YYYY-MM-DD) to the latest session, oldest first. */
   history(id: InstrumentId, from: string, signal: AbortSignal): Promise<DailyClose[]>;
 }
+
+/** Why one instrument could not be priced, for the server log. Never shown to readers. */
+export type Explain = (id: InstrumentId, reason: string) => void;
 
 export type Direction = "up" | "down" | "flat";
 
@@ -101,26 +145,35 @@ export type MarketsStatus = "live" | "sample" | "unavailable" | "off";
 /** The ribbon and the table, as printed. This is also the body of /api/markets. */
 export interface MarketsView {
   status: MarketsStatus;
-  /** Every instrument, in table order. */
+  /** The instruments the connected vendors can price, in table order. Others are not on the page at all. */
   quotes: QuoteView[];
-  /** The line under the table: "As of 16:32 GMT. Share indices delayed at least 15 minutes." */
+  /** Which of them the ribbon under the masthead shows, in order. */
+  ribbon: InstrumentId[];
+  /** The line under the table: "As of 16:32 GMT, Thu 10 Dec. Share indices delayed at least 15 minutes." */
   note: string;
   /** Vendors to credit beside the note. */
   sources: ProviderSource[];
+  /** Vendors whose figures are in the ribbon, credited at its end. */
+  ribbonSources: ProviderSource[];
   /** When the server last asked the providers, in milliseconds since the epoch. */
   fetchedAt: number;
+  /** The time of the newest price shown; 0 when there is none. A view with older prices never replaces a newer one. */
+  pricedAt: number;
   /** How often the browser should ask for a newer view; 0 means never. */
   refreshSeconds: number;
 }
 
 export interface ChartSeriesView {
   name: string;
-  /** One value per point, rebased so the starting close is 100. */
+  /** One value per point: an index rebased so its starting close is 100, or a yield in per cent. */
   values: number[];
 }
 
 /** The chart of the year so far, as printed. */
 export interface ChartView {
+  /** Decimal places printed for each value, and what follows it ("%" for a yield). */
+  digits: number;
+  suffix: string;
   /** What the chart shows; its accessible name. */
   title: string;
   /** The one thing the figures say, worked out from them. */

@@ -1,25 +1,38 @@
 "use client";
 
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { Sparkline } from "@/components/charts/Sparkline";
 import type { MarketsHistoryView } from "@/lib/markets/types";
 import { Change } from "./Change";
-import { useMarkets } from "./MarketsLive";
+import { useHadPrices, useMarkets } from "./MarketsLive";
+import { SourceLinks } from "./SourceLinks";
 import styles from "./MarketsTable.module.css";
 
 /**
  * The markets table: last price, the day's move in the instrument's own units,
  * the move as the market quotes it (per cent; basis points for a yield) and the
  * shape of the past month. A real table, so the figures line up and a screen
- * reader can read across a row. Under it, how fresh the prices are and whose
- * they are. An instrument no vendor could price keeps its row and prints a dash.
+ * reader can read across a row. Under it, how fresh the figures are and whose
+ * they are. Its rows are the instruments the connected vendors can price; one
+ * that has no price this time keeps its row and prints a dash.
  */
 export function MarketsTable({ trends }: { trends: MarketsHistoryView["trends"] }) {
   const { status, quotes, note, sources } = useMarkets();
+  const hadPrices = useHadPrices();
   const hasTrends = quotes.some((item) => trends[item.id]);
 
-  // No vendor answered: one line saying so, not eight rows of dashes. The table returns with the prices.
-  if (status === "unavailable") return <p className={`t-meta ${styles.unavailable}`}>{note}</p>;
+  // No vendor answered: one line saying so, not rows of dashes. The table returns with the prices.
+  // If prices were here a moment ago their space is kept, so the page below does not jump.
+  if (status === "unavailable") {
+    return (
+      <div className={hadPrices ? styles.kept : undefined} style={{ "--rows": quotes.length } as CSSProperties}>
+        <p className={`t-meta ${styles.unavailable}`}>{note}</p>
+      </div>
+    );
+  }
+
+  const [only] = sources;
 
   return (
     <div className={styles.wrap}>
@@ -83,22 +96,22 @@ export function MarketsTable({ trends }: { trends: MarketsHistoryView["trends"] 
       </table>
       <p className={`t-meta ${styles.note}`}>
         {note}
-        {sources.length > 0 ? (
+        {sources.length === 1 && only.credit ? (
+          <>
+            {" "}
+            {only.href ? (
+              <a href={only.href} rel="noopener noreferrer">
+                {only.credit}
+              </a>
+            ) : (
+              only.credit
+            )}
+            .
+          </>
+        ) : sources.length > 0 ? (
           <>
             {sources.length > 1 ? " Sources: " : " Source: "}
-            {sources.map((source, index) => (
-              <span key={source.label}>
-                {index > 0 ? ", " : null}
-                {source.href ? (
-                  <a href={source.href} rel="noopener noreferrer">
-                    {source.label}
-                  </a>
-                ) : (
-                  source.label
-                )}
-              </span>
-            ))}
-            .
+            <SourceLinks sources={sources} />.
           </>
         ) : null}
       </p>
