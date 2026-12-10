@@ -21,8 +21,8 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     // Every `quality` used by a component must be listed here (Next 16 coerces the rest).
     qualities: [60, 75],
-    // No slot on the site is wider than a 2048px candidate.
-    deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1920, 2048],
+    // The widest masters are 2400px: the lead and the long read on high-density desktop screens.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1920, 2048, 2400],
     imageSizes: [96, 128, 256, 384, 512],
   },
 };

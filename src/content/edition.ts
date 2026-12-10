@@ -53,7 +53,7 @@ export async function getEdition() {
       feature: stories.capitol,
       beside: [stories.housing, stories.wheat],
     },
-    dossier: stories.bigRead,
+    dossier: stories.dossier,
     technology: [stories.dataCenter, stories.robots, stories.rocket],
     opinion: [stories.opStaircase, stories.opLighthouse, stories.opLibrary, stories.opClockwork],
     markets: {

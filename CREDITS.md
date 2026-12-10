@@ -13,11 +13,11 @@ at `/credits`.
 | File | Photograph | Author | Licence | Changes |
 | --- | --- | --- | --- | --- |
 | `airliner.jpg` | [B-2480 approaching PEK 36R at sunset (20201112164521)](https://commons.wikimedia.org/wiki/File:B-2480_approaching_PEK_36R_at_sunset_(20201112164521).jpg) | N509FZ | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | Cropped |
-| `big-read.jpg` | [Al Habtoor City - Noora Tower](https://commons.wikimedia.org/wiki/File:Al_Habtoor_City_-_Noora_Tower.jpg) | Mohanan Oruvayalil | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | Cropped |
 | `capitol.jpg` | [Capitol at Dusk 2](https://commons.wikimedia.org/wiki/File:Capitol_at_Dusk_2.jpg) | Martin Falbisoner | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | Cropped |
 | `central-bank.jpg` | [Bank of England Building, London, UK - Diliff](https://commons.wikimedia.org/wiki/File:Bank_of_England_Building,_London,_UK_-_Diliff.jpg) | Diliff | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | Cropped |
 | `chips.jpg` | [5C2A5953R - 49913961083 – Silicon Wafer 20200519](https://commons.wikimedia.org/wiki/File:5C2A5953R_-_49913961083_%E2%80%93_Silicon_Wafer_20200519.jpg) | Rob Bulmahn | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | Cropped |
 | `data-center.jpg` | [Sierra Supercomputer (48002385338)](https://commons.wikimedia.org/wiki/File:Sierra_Supercomputer_(48002385338).jpg) | U.S. Department of Energy from United States | Public domain | Cropped |
+| `dossier.jpg` | [Al Habtoor City - Noora Tower](https://commons.wikimedia.org/wiki/File:Al_Habtoor_City_-_Noora_Tower.jpg) | Mohanan Oruvayalil | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | Cropped |
 | `glacier.jpg` | [Iceberg in the Arctic with its underside exposed](https://commons.wikimedia.org/wiki/File:Iceberg_in_the_Arctic_with_its_underside_exposed.jpg) | AWeith | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | Cropped |
 | `gold.jpg` | [400-oz-Gold-Bars-AB-01](https://commons.wikimedia.org/wiki/File:400-oz-Gold-Bars-AB-01.jpg) | Chepry (Andrzej Barabasz) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | Cropped |
 | `grid.jpg` | [Raitersaich SK DSC 0028](https://commons.wikimedia.org/wiki/File:Raitersaich_SK_DSC_0028.jpg) | Simon Koopmann | [CC BY-SA 3.0 de](https://creativecommons.org/licenses/by-sa/3.0/de/deed.en) | Cropped |

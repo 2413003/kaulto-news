@@ -106,8 +106,9 @@ Everything a reader sees comes from `src/content`:
 
 All stories, bylines and market figures in this repository are sample content, and "The
 Dossier" is a working title for the long-read franchise. Only the homepage and the photo
-credits page exist so far; other links lead to a not-found page that says so, and the
-newsletter form has no endpoint yet.
+credits page exist so far; other links lead to a not-found page that says so. The newsletter
+form posts to `src/app/newsletters/sign-up/route.ts`, which stores nothing and sends the reader
+to a page saying that sign-up is not open yet: connect it to a mailing list there.
 
 ## Accessibility and performance
 

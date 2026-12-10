@@ -29,8 +29,8 @@ import housing from "./photos/housing.jpg";
 import housingPortrait from "./photos/housing.portrait.jpg";
 import wheat from "./photos/wheat.jpg";
 import wheatPortrait from "./photos/wheat.portrait.jpg";
-import bigRead from "./photos/big-read.jpg";
-import bigReadPortrait from "./photos/big-read.portrait.jpg";
+import dossier from "./photos/dossier.jpg";
+import dossierPortrait from "./photos/dossier.portrait.jpg";
 import dataCenter from "./photos/data-center.jpg";
 import dataCenterPortrait from "./photos/data-center.portrait.jpg";
 import robots from "./photos/robots.jpg";
@@ -267,10 +267,10 @@ export const photos = {
       changes: "Cropped.",
     },
   },
-  bigRead: {
-    id: "big-read",
-    image: bigRead,
-    portrait: bigReadPortrait,
+  dossier: {
+    id: "dossier",
+    image: dossier,
+    portrait: dossierPortrait,
     alt: "Skyscraper tops rise out of a sea of fog over Dubai at sunrise, with the sun low on an orange horizon.",
     focal: [42, 46],
     color: "#7e818c",

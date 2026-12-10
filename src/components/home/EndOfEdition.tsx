@@ -31,7 +31,7 @@ export function EndOfEdition({ storyCount, dateLabel, isoDate, updated, nextEdit
           </a>
         </div>
         {/* POST, so the address never appears in a URL, the history or a log. */}
-        <form action="/newsletters" method="post" className={styles.form}>
+        <form action="/newsletters/sign-up" method="post" className={styles.form}>
           <label htmlFor="newsletter-email" className="t-ui">
             Get the morning edition by email
           </label>
