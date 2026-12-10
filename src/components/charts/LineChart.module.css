@@ -1,0 +1,331 @@
+/*
+  Line chart. Colours come from the theme tokens of whatever surface the chart sits on,
+  so it recolours in dark mode and inside inverse bands without any chart-specific theme.
+  Mark specs: a 3px line for the highlighted series and 1.5px for the rest, 8px end dots
+  with a 2px surface ring, hairline solid gridlines,
+  labels in text colours (never the series colour).
+*/
+.chart {
+  --chart-surface: var(--surface, var(--ground));
+  --chart-muted: var(--chart-line-muted, var(--ink-2));
+  container-type: inline-size;
+  display: grid;
+  gap: var(--space-3, 12px);
+  margin: 0;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.frame {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  grid-template-rows: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  row-gap: 10px;
+  aspect-ratio: var(--chart-ratio, 16 / 9);
+  min-height: 260px;
+  /* The minimum height must never push the frame wider than its column (it would, through the ratio). */
+  max-inline-size: 100%;
+}
+
+.yAxis {
+  grid-area: 1 / 1;
+  position: relative;
+}
+
+/* An in-flow copy of the widest tick gives the column its width, whatever the values. */
+.ySizer {
+  display: block;
+  block-size: 0;
+  overflow: hidden;
+  visibility: hidden;
+  white-space: nowrap;
+}
+
+.yTick {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+}
+
+.plot {
+  grid-area: 1 / 2;
+  position: relative;
+}
+
+.gridline {
+  position: absolute;
+  inset-inline: 0;
+  height: 1px;
+  background: var(--rule);
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Context lines recede; the one series the chart is about is twice their weight. */
+.line,
+.lineLead {
+  fill: none;
+  stroke: var(--chart-muted);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.lineLead {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.endDot,
+.endDotLead,
+.hoverDot,
+.hoverDotLead {
+  position: absolute;
+  left: 100%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--chart-muted);
+  box-shadow: 0 0 0 2px var(--chart-surface);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.endDotLead,
+.hoverDotLead {
+  background: var(--accent);
+}
+
+.endLabels {
+  grid-area: 1 / 3;
+  position: relative;
+}
+
+.endSizer {
+  display: block;
+  block-size: 0;
+  padding-inline-end: 4px;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.endLabel,
+.endLabelLead {
+  position: absolute;
+  left: 0;
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+
+.endLabel b,
+.endLabelLead b {
+  margin-left: 2px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.endLabelLead {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.xAxis {
+  grid-area: 2 / 2;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Zero-width boxes, so each label is centred on its own data position. */
+.xTick {
+  display: flex;
+  flex: 0 0 0;
+  min-inline-size: 0;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+/* ---------- hover layer ---------- */
+
+.hover {
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+  touch-action: pan-y;
+  outline: none;
+}
+
+.hover:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+
+.crosshair {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  margin-left: -0.5px;
+  background: var(--ink-2);
+  pointer-events: none;
+}
+
+.tooltip {
+  position: absolute;
+  top: 8px;
+  z-index: 2;
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
+  border-radius: var(--radius-control, 6px);
+  background: var(--chart-surface);
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tooltip[data-side="right"] {
+  transform: translateX(12px);
+}
+
+.tooltip[data-side="left"] {
+  transform: translateX(calc(-100% - 12px));
+}
+
+.tooltipTitle {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tooltipRow {
+  display: grid;
+  grid-template-columns: 14px 5ch auto;
+  align-items: center;
+  column-gap: 8px;
+}
+
+.tooltipRow b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.key,
+.keyLead {
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--chart-muted);
+}
+
+.keyLead {
+  background: var(--accent);
+}
+
+/* ---------- caption and table view ---------- */
+
+.note {
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.data summary {
+  width: max-content;
+  padding-block: 13px;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 18px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+}
+
+.data summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.data table {
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink);
+}
+
+.data th,
+.data td {
+  padding: 6px 16px 6px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+  font-weight: 400;
+}
+
+.data thead th {
+  font-weight: 600;
+}
+
+.data th:first-child {
+  text-align: left;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Narrow plots: taller frame, every other month label. */
+@container (width < 560px) {
+  .frame {
+    aspect-ratio: var(--chart-ratio-narrow, 4 / 5);
+    min-height: 220px;
+    column-gap: 8px;
+  }
+
+  .xTick[data-minor] {
+    visibility: hidden;
+  }
+
+  .endLabels {
+    min-width: 8ch;
+  }
+}
+
+@media (forced-colors: active) {
+  .line {
+    stroke: GrayText;
+  }
+
+  .lineLead {
+    stroke: Highlight;
+    stroke-width: 3;
+  }
+
+  .gridline {
+    background: GrayText;
+  }
+}

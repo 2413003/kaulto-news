@@ -1,0 +1,336 @@
+/*
+ * Kaulto design tokens and base styles.
+ *
+ * The frame is neutral so photographs supply the colour: ink, two greys and one
+ * accent. Every colour is a light-dark() pair, so a subtree can flip palette just
+ * by setting `color-scheme` (the Markets band and the footer do).
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Colour */
+  --ground: light-dark(#fafaf8, #0f1114);
+  --ground-soft: light-dark(#f0f1ee, #14171a);
+  /* The ink band. On a dark page it steps clearly up from the ground, so it still reads as a band. */
+  --ground-band: light-dark(#15181c, #1d2127);
+  --band-edge: light-dark(transparent, rgb(255 255 255 / 0.09));
+  --ink: light-dark(#111315, #ecebe7);
+  --ink-2: light-dark(#5b6068, #a6abb2);
+  --rule: light-dark(rgb(17 19 21 / 0.12), rgb(255 255 255 / 0.14));
+  --accent: light-dark(#3538cd, #a9b0ff);
+  --on-accent: light-dark(#ffffff, #0f1114);
+  --up: light-dark(#00776b, #2fd6b5);
+  --down: light-dark(#c5301c, #ff7a52);
+  --chart-line-muted: light-dark(#8a8f98, #7c828b);
+  --photo-edge: light-dark(transparent, rgb(255 255 255 / 0.08));
+  /* A thin veil over photographs in the dark palette, so daylight pictures do not glare. */
+  --photo-veil: light-dark(transparent, rgb(15 17 20 / 0.08));
+  /* The surface charts sit on; bands override it. */
+  --surface: var(--ground);
+
+  /* Layout */
+  --margin: 16px;
+  --gutter: 16px;
+  --content: 1280px;
+  --module-gap: 48px;
+  --band-pad: 40px;
+  --header-h: 52px;
+  /* The markets strip under the header: its 52px row plus the two hairlines above and below it. */
+  --strip-h: 54px;
+  /* Picture tiles pair up on phones; they stack once the window is under 20em wide
+     (a phone with much larger text, or zoomed in). */
+  --tile-cols: 2;
+
+  /* Shape and motion */
+  --radius-image: 2px;
+  --radius-control: 6px;
+  --fast: 150ms;
+  --medium: 250ms;
+  --slow: 450ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@media (width < 20em) {
+  :root {
+    --tile-cols: 1;
+  }
+}
+
+@media (width >= 48em) {
+  :root {
+    --margin: 24px;
+    --gutter: 24px;
+    --module-gap: 64px;
+    --band-pad: 56px;
+    --header-h: 64px;
+  }
+}
+
+@media (width >= 75em) {
+  :root {
+    --margin: 40px;
+    --gutter: 32px;
+    --module-gap: 72px;
+    --band-pad: 64px;
+  }
+}
+
+/* Large monitors get a wider page, so pictures grow with the screen. */
+@media (width >= 105em) {
+  :root {
+    --content: 1440px;
+  }
+}
+
+/* Base */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 100%;
+  line-height: 1.4;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/*
+ * Whatever is scrolled to (a focused control, a #target) stops clear of the
+ * sticky header. The offset is on the targets, not on the scroller: with
+ * scroll-padding, tabbing along the header itself drags the page upwards.
+ */
+:where(main, footer) :where(a, button, input, summary, [tabindex]),
+[id] {
+  scroll-margin-block-start: calc(var(--header-h) + 8px);
+}
+
+/* The page behind an open menu does not scroll; the gutter stays so nothing shifts. */
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+body {
+  min-block-size: 100svb;
+  font-size: 0.9375rem;
+  font-variant-numeric: lining-nums;
+}
+
+img,
+svg {
+  display: block;
+  max-inline-size: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Utilities shared by every module */
+
+.wrap {
+  inline-size: 100%;
+  max-inline-size: calc(var(--content) + 2 * var(--margin));
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+  z-index: 100;
+  padding: 12px 16px;
+  border-radius: var(--radius-control);
+  background: var(--ink);
+  color: var(--ground);
+  font-weight: 600;
+  translate: 0 -200%;
+}
+
+.skip-link:focus-visible {
+  translate: 0 0;
+}
+
+/*
+ * Type scale. Two roles: the serif is the editorial voice, the sans is furniture.
+ * Sizes step at the two breakpoints; nothing outside this list sets a font size.
+ */
+
+.t-xl,
+.t-l,
+.t-m {
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.t-xl {
+  font-size: 1.875rem;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+.t-l {
+  font-size: 1.375rem;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+.t-m {
+  font-size: 1.375rem;
+  line-height: 1.18;
+  letter-spacing: -0.005em;
+}
+
+.t-dek {
+  font-size: 1.0625rem;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.t-ui {
+  font-size: 0.9375rem;
+  line-height: 1.33;
+  font-weight: 500;
+}
+
+.t-label {
+  font-size: 0.875rem;
+  line-height: 1.29;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.t-kicker {
+  font-size: 0.75rem;
+  line-height: 1.33;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.t-meta {
+  font-size: 0.75rem;
+  line-height: 1.33;
+  color: var(--ink-2);
+}
+
+@media (width >= 48em) {
+  .t-xl {
+    font-size: 2.5rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .t-l {
+    font-size: 1.625rem;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  .t-m {
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+}
+
+@media (width >= 75em) {
+  .t-xl {
+    font-size: 3.25rem;
+    line-height: 1.08;
+  }
+
+  .t-l {
+    font-size: 1.875rem;
+    line-height: 1.13;
+  }
+
+  .t-m {
+    font-size: 1.375rem;
+    line-height: 1.18;
+  }
+
+  .t-dek {
+    font-size: 1.125rem;
+    line-height: 1.44;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

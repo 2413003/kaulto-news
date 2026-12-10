@@ -1,0 +1,122 @@
+/* An ink band: the subtree flips to the dark palette whatever the page theme. */
+.footer {
+  color-scheme: dark;
+  background: var(--ground-band);
+  color: var(--ink);
+  border-block-start: 1px solid var(--rule);
+}
+
+.inner {
+  display: grid;
+  gap: 40px;
+  padding-block: 48px 32px;
+}
+
+.brand {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+
+.brand p {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+.wordmark {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(var(--tile-cols), minmax(0, 1fr));
+  gap: 32px var(--gutter);
+}
+
+.columns h2 {
+  margin-block-end: 8px;
+  color: var(--ink-2);
+}
+
+.columns a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+/* One row under a rule the full width of the grid: the small print, and where the pictures came from. */
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 32px;
+  padding-block-start: 20px;
+  border-block-start: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.legal p {
+  max-inline-size: 90ch;
+}
+
+.legal a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .columns a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+}
+
+@media (width >= 48em) {
+  .columns {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .columns a {
+    min-block-size: 36px;
+  }
+}
+
+@media (width >= 75em) {
+  .inner {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    padding-block: 64px 32px;
+  }
+
+  .brand {
+    grid-column: span 4;
+  }
+
+  .columns {
+    grid-column: span 8;
+  }
+
+  .legal {
+    grid-column: 1 / -1;
+  }
+}

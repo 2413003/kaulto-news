@@ -1,0 +1,129 @@
+.dossier {
+  /* White text on a photograph, whatever the page theme. */
+  color-scheme: dark;
+  color: #fff;
+}
+
+/*
+ * The band is as tall as its crop (4:5, then 3:2, then 21:9) but that is a
+ * minimum: if the text needs more room the band grows rather than clipping it.
+ */
+.article {
+  position: relative;
+  display: grid;
+  min-block-size: min(80svb, 125vw);
+  background: #0f1114;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.media img {
+  object-fit: cover;
+}
+
+/*
+ * The scrim is the text block's own background: it fades in over --fade above
+ * the first line and is at least 62% black behind every line below that, so the
+ * sky above the words stays clear and the words stay legible at any length.
+ * (z-index, not position: the stretched link must still measure from the article.)
+ */
+.scrim {
+  --fade: 120px;
+  z-index: 1;
+  align-self: end;
+  padding-block-start: var(--fade);
+  background: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0) 0,
+    rgb(0 0 0 / 0.12) calc(var(--fade) * 0.3),
+    rgb(0 0 0 / 0.38) calc(var(--fade) * 0.65),
+    rgb(0 0 0 / 0.62) var(--fade),
+    rgb(0 0 0 / 0.84) 100%
+  );
+}
+
+.text {
+  display: grid;
+  gap: 8px;
+  padding-block-end: 28px;
+}
+
+.kicker {
+  color: #fff;
+}
+
+.headline {
+  max-inline-size: 900px;
+}
+
+.dek {
+  max-inline-size: 720px;
+}
+
+.dek {
+  display: none;
+  color: rgb(255 255 255 / 0.92);
+}
+
+.link {
+  outline: none;
+  text-decoration: underline transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+  transition: text-decoration-color var(--fast) linear;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* The ring is drawn on the stretched link, which sits above the photograph and frames the whole band. */
+.link:focus-visible::after {
+  outline: 3px solid #fff;
+  outline-offset: -7px;
+  box-shadow: inset 0 0 0 4px #000;
+}
+
+@media (hover: hover) {
+  .article:hover .link {
+    text-decoration-color: currentColor;
+  }
+}
+
+@media (width >= 48em) {
+  .article {
+    min-block-size: min(80svb, 66.667vw);
+  }
+
+  .text {
+    gap: 12px;
+    padding-block-end: 40px;
+  }
+
+  .dek {
+    display: block;
+  }
+}
+
+@media (width >= 75em) {
+  /* 21:9, capped by the window; on very wide screens the cap rises so the crop never turns to a slit. */
+  .article {
+    min-block-size: min(80svb, 42.857vw, max(680px, 35.7vw));
+  }
+
+  .text {
+    padding-block-end: 56px;
+  }
+}
+
+@media (forced-colors: active) {
+  .scrim {
+    background: Canvas;
+  }
+}

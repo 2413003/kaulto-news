@@ -1,0 +1,26 @@
+.change {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+
+.change[data-direction="up"] {
+  color: var(--up);
+}
+
+.change[data-direction="down"] {
+  color: var(--down);
+}
+
+.glyph {
+  font-size: 0.6em;
+  translate: 0 -0.15em;
+}
+
+@media (forced-colors: active) {
+  .change {
+    color: CanvasText;
+  }
+}

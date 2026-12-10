@@ -1,0 +1,97 @@
+/* Narrow columns (phones, small desktops): the trend sits beside the move, under the figure. */
+.tile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "label label"
+    "figure figure"
+    "change spark";
+  align-items: center;
+  gap: 2px 12px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--rule);
+}
+
+.label {
+  grid-area: label;
+  font-size: 0.75rem;
+  line-height: 1.33;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.figure {
+  grid-area: figure;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  /* A standalone figure reads best with proportional numerals. */
+  font-variant-numeric: proportional-nums lining-nums;
+  white-space: nowrap;
+}
+
+.change {
+  grid-area: change;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.spark {
+  grid-area: spark;
+  inline-size: 64px;
+  block-size: auto;
+}
+
+.tile[data-direction="up"] .spark {
+  color: var(--up);
+}
+
+.tile[data-direction="down"] .spark {
+  color: var(--down);
+}
+
+@media (hover: hover) {
+  .tile:hover .label {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+}
+
+/* Room for the trend at full size beside both lines. */
+@media (48em <= width < 64em), (width >= 75em) {
+  .tile {
+    grid-template-areas:
+      "label label"
+      "figure spark"
+      "change spark";
+    column-gap: 16px;
+  }
+
+  .figure {
+    font-size: 2.25rem;
+    line-height: 1.1;
+  }
+
+  .spark {
+    inline-size: 96px;
+    align-self: end;
+    margin-block-end: 4px;
+  }
+}
+
+@media (64em <= width < 75em) {
+  .figure {
+    font-size: 2rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .tile[data-direction] .spark {
+    color: CanvasText;
+  }
+}

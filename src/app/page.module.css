@@ -1,0 +1,6 @@
+.main {
+  display: grid;
+  /* Children span the viewport; each module brings its own wrap. */
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--module-gap);
+}

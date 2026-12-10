@@ -1,0 +1,43 @@
+import Link from "next/link";
+import { footerNav, site } from "@/content/site";
+import styles from "./Footer.module.css";
+
+export function Footer() {
+  return (
+    <footer className={styles.footer}>
+      <div className={`wrap ${styles.inner}`}>
+        <div className={styles.brand}>
+          <Link href="/" className={styles.wordmark} aria-label={`${site.name} home`}>
+            {site.name}
+          </Link>
+          <p>{site.descriptor}</p>
+        </div>
+
+        <nav aria-label="Footer" className={styles.columns}>
+          {footerNav.map((group) => (
+            <div key={group.title}>
+              <h2 className="t-kicker">{group.title}</h2>
+              <ul>
+                {group.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} prefetch={false}>
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+
+        <div className={styles.legal}>
+          <p>
+            © 2026 Kaulto. Market data is delayed by at least 15 minutes. Stories, bylines and figures on
+            this page are sample content.
+          </p>
+          <Link href="/credits">Photo credits</Link>
+        </div>
+      </div>
+    </footer>
+  );
+}

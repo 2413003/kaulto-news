@@ -1,0 +1,182 @@
+.strip {
+  border-block-end: 1px solid var(--rule);
+}
+
+/* Phones: the list scrolls by hand; the cut-off cell signals there is more. */
+.list {
+  display: flex;
+  margin-inline: calc(-1 * var(--margin));
+  padding-inline: var(--margin);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--margin);
+}
+
+/* A mouse has no swipe, so it keeps its scrollbar. */
+@media (hover: none) {
+  .list {
+    scrollbar-width: none;
+  }
+}
+
+/* Sized in rem and by content, so larger text widens a cell instead of spilling out of it. */
+.cell {
+  flex: none;
+  inline-size: max-content;
+  min-inline-size: 10.25rem;
+  scroll-snap-align: start;
+}
+
+.cell + .cell {
+  border-inline-start: 1px solid var(--rule);
+  padding-inline-start: 12px;
+}
+
+/* Name and trend on the first line, value and move on the second. */
+.link {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "name spark"
+    "figures figures";
+  align-items: center;
+  align-content: center;
+  column-gap: 8px;
+  min-block-size: 52px;
+  padding-inline-end: 12px;
+}
+
+/* Inside the cell: the strip is exactly as tall as its links, so an outer ring would be clipped. */
+.link:focus-visible {
+  outline-offset: -2px;
+}
+
+.name {
+  grid-area: name;
+  font-size: 0.75rem;
+  line-height: 1.33;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.figures {
+  grid-area: figures;
+  display: flex;
+  gap: 8px;
+  font-size: 0.875rem;
+  line-height: 1.29;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+
+.spark {
+  grid-area: spark;
+  inline-size: 44px;
+  block-size: auto;
+}
+
+.cell[data-direction="up"] .spark {
+  color: var(--up);
+}
+
+.cell[data-direction="down"] .spark {
+  color: var(--down);
+}
+
+.edition {
+  display: none;
+}
+
+@media (hover: hover) {
+  .link:hover .name {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+}
+
+/* Tablets up: all five fit, in equal columns, and nothing scrolls. */
+@media (width >= 48em) {
+  .list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+
+  .cell {
+    inline-size: auto;
+    min-inline-size: 0;
+  }
+
+  .cell + .cell {
+    padding-inline-start: 8px;
+  }
+
+  .link {
+    column-gap: 6px;
+    padding-inline-end: 8px;
+  }
+
+  .figures {
+    gap: 6px;
+  }
+
+  .cell:last-child .link {
+    padding-inline-end: 0;
+  }
+}
+
+@media (width >= 64em) {
+  .cell + .cell {
+    padding-inline-start: 16px;
+  }
+
+  .link {
+    column-gap: 8px;
+    padding-inline-end: 16px;
+  }
+
+  .figures {
+    gap: 8px;
+  }
+
+  .spark {
+    inline-size: 56px;
+  }
+}
+
+/* Wide screens: the strip ends with the edition line, which is where the date lives. */
+@media (width >= 85em) {
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--gutter);
+  }
+
+  .cell:last-child .link {
+    padding-inline-end: 16px;
+  }
+
+  .edition {
+    display: block;
+    padding-inline-start: var(--gutter);
+    border-inline-start: 1px solid var(--rule);
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+    line-height: 52px;
+    white-space: nowrap;
+  }
+}
+
+@media (forced-colors: active) {
+  .cell[data-direction] .spark {
+    color: CanvasText;
+  }
+}

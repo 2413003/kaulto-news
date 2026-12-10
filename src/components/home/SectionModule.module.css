@@ -1,0 +1,50 @@
+/* Phones and tablets: the feature across the top, then the two tall cards side by side. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--tile-cols), minmax(0, 1fr));
+  gap: 28px var(--gutter);
+}
+
+.feature {
+  grid-column: 1 / -1;
+}
+
+@media (width >= 48em) {
+  .grid {
+    row-gap: 32px;
+  }
+}
+
+/*
+ * Desktop: the feature on six columns and the two tall cards on three each.
+ * Two rows, picture and words, shared by all three cards (they are subgrids),
+ * so the pictures are one height and the headlines start on one line.
+ */
+@media (width >= 64em) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    row-gap: 12px;
+  }
+
+  .feature {
+    grid-column: span 6;
+  }
+
+  .item {
+    grid-column: span 3;
+  }
+
+  /* Mirrored, so two section modules never read as a repeat. The feature is first in the
+     source and last on screen, so it is moved to the end of the reading order as well:
+     Tab and screen readers then follow the pictures, left to right. */
+  .grid[data-mirror] {
+    reading-flow: source-order;
+  }
+
+  .grid[data-mirror] .feature {
+    grid-column: 7 / span 6;
+    grid-row: 1 / span 2;
+    reading-order: 1;
+  }
+}

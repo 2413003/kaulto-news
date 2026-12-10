@@ -1,0 +1,275 @@
+.header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 50;
+  background: var(--ground);
+  border-block-end: 1px solid var(--rule);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  block-size: var(--header-h);
+}
+
+.icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 50%;
+  color: var(--ink);
+}
+
+.icon:first-child {
+  margin-inline-start: -10px;
+}
+
+.icon svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  margin-inline-end: auto;
+  padding-inline: 4px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.nav {
+  display: none;
+  margin-inline-end: auto;
+}
+
+.nav ul {
+  display: flex;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  block-size: var(--header-h);
+  padding-inline: 12px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.theme,
+.signIn {
+  display: none;
+}
+
+.signIn {
+  align-items: center;
+  white-space: nowrap;
+  min-block-size: 44px;
+  padding-inline: 12px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.subscribe {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 36px;
+  margin-inline-start: 4px;
+  padding-inline: 14px;
+  /* Invisible until forced colours need it to give the button a shape. */
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  white-space: nowrap;
+  color: var(--on-accent);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  /* A 44px target around a 36px button. */
+  position: relative;
+}
+
+.subscribe::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+
+/* Very large text on a phone: the bar keeps the menu and the name; Subscribe is in the menu. */
+@media (width < 20em) {
+  .actions .subscribe {
+    display: none;
+  }
+}
+
+@media (hover: hover) {
+  .icon:hover {
+    background: var(--ground-soft);
+  }
+
+  /* A 2px ink underline on the bar's bottom edge. */
+  .nav a:hover {
+    box-shadow: inset 0 -2px 0 var(--ink);
+  }
+
+  .signIn:hover,
+  .menuSignIn:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  .subscribe:hover {
+    background: color-mix(in oklab, var(--accent) 88%, var(--ink));
+  }
+}
+
+@media (width >= 48em) {
+  .wordmark {
+    font-size: 1.875rem;
+  }
+
+  .subscribe {
+    min-block-size: 40px;
+    padding-inline: 18px;
+  }
+}
+
+@media (width >= 64em) {
+  .wordmark {
+    margin-inline-end: 20px;
+  }
+
+  .nav {
+    display: block;
+  }
+
+  .theme {
+    display: inline-grid;
+  }
+}
+
+@media (width >= 75em) {
+  .signIn {
+    display: inline-flex;
+  }
+}
+
+/* Inside the menu */
+
+.search {
+  display: flex;
+  align-items: center;
+  border-block-end: 1px solid var(--ink);
+}
+
+.search input {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 48px;
+  border: 0;
+  background: none;
+  font-size: 1.0625rem;
+  outline-offset: -2px;
+}
+
+.search input::placeholder {
+  color: var(--ink-2);
+  opacity: 1;
+}
+
+.search button {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  margin-inline-end: -10px;
+  border-radius: 50%;
+}
+
+.search svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.menuNav {
+  display: grid;
+  gap: 16px;
+}
+
+.menuPrimary a {
+  display: flex;
+  align-items: center;
+  min-block-size: 52px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.625rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.menuMore {
+  display: grid;
+  grid-template-columns: repeat(var(--tile-cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--rule);
+}
+
+.menuMore a {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+@media (hover: hover) {
+  .menuNav a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+}
+
+.menuFoot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block-start: 24px;
+  border-block-start: 1px solid var(--rule);
+}
+
+.menuFoot .subscribe {
+  margin-inline-start: 0;
+  min-block-size: 44px;
+}
+
+.menuSignIn {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: 12px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.menuTheme {
+  margin-inline-start: auto;
+}

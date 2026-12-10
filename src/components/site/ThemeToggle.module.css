@@ -1,0 +1,42 @@
+.toggle {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 50%;
+  color: var(--ink);
+}
+
+.toggle svg {
+  grid-area: 1 / 1;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The sun is offered in the dark palette, the moon in the light one. */
+.sun {
+  stroke: light-dark(transparent, currentColor);
+}
+
+.moon {
+  stroke: light-dark(currentColor, transparent);
+}
+
+@media (hover: hover) {
+  .toggle:hover {
+    background: var(--ground-soft);
+  }
+}
+
+@media (forced-colors: active) {
+  .sun,
+  .moon {
+    stroke: ButtonText;
+  }
+
+  .sun {
+    display: none;
+  }
+}

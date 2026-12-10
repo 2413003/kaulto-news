@@ -1,0 +1,84 @@
+/* Plain text pages: credits and the not-found page. */
+.page {
+  display: grid;
+  gap: 24px;
+  padding-block: 48px 96px;
+  max-inline-size: calc(760px + 2 * var(--margin));
+}
+
+.intro {
+  max-inline-size: 60ch;
+  color: var(--ink);
+}
+
+.intro a,
+.credit a,
+.back {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.back {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-weight: 600;
+}
+
+.list {
+  display: grid;
+  margin-block-start: 8px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding-block: 16px;
+  border-block-start: 1px solid var(--rule);
+}
+
+.thumb {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius-image);
+}
+
+.thumb img {
+  object-fit: cover;
+}
+
+.credit {
+  display: grid;
+  gap: 2px;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.credit h2 {
+  font-weight: 600;
+}
+
+.credit a {
+  display: inline-block;
+  padding-block: 4px;
+}
+
+.credit p {
+  color: var(--ink-2);
+}
+
+@media (width >= 48em) {
+  .page {
+    padding-block: 72px 120px;
+  }
+
+  .item {
+    grid-template-columns: 144px minmax(0, 1fr);
+    gap: 24px;
+  }
+}
