@@ -326,4 +326,21 @@
   .gridline {
     background: GrayText;
   }
+
+  /* Backgrounds are replaced in forced colours unless they are system colours: name them. */
+  .crosshair {
+    background: CanvasText;
+  }
+
+  .endDot,
+  .hoverDot,
+  .key {
+    background: GrayText;
+  }
+
+  .endDotLead,
+  .hoverDotLead,
+  .keyLead {
+    background: Highlight;
+  }
 }

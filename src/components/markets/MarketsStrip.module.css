@@ -8,8 +8,6 @@
   margin-inline: calc(-1 * var(--margin));
   padding-inline: calc(var(--margin) - 6px);
   overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scroll-padding-inline: calc(var(--margin) - 6px);
 }
 
 /* A mouse has no swipe, so it keeps its scrollbar. */
@@ -22,7 +20,6 @@
 /* Sized by content, so larger text widens a cell instead of spilling out of it. */
 .cell {
   flex: none;
-  scroll-snap-align: start;
 }
 
 .cell + .cell {

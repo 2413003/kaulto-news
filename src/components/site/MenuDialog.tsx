@@ -7,9 +7,9 @@ export const MENU_ID = "site-menu";
 
 /**
  * The full section list, in a native modal dialog: focus is trapped, Escape
- * closes it and the page behind is inert, all without script. Script only adds
- * the two things the platform leaves out: closing on a backdrop click and
- * closing when a link inside is followed.
+ * closes it and the page behind is inert, all without script. Script adds the
+ * two things the platform leaves out: closing on a backdrop click and closing
+ * when a link inside is followed.
  */
 export function MenuDialog({ children }: { children: ReactNode }) {
   function onClick(event: MouseEvent<HTMLDialogElement>) {
@@ -43,17 +43,25 @@ interface MenuButtonProps {
   focus?: string;
 }
 
+/**
+ * The platform's own way to open a dialog from a button, so the menu works
+ * before the page's script has loaded, and without it. Written in lowercase
+ * and spread: React's types do not know these attributes yet.
+ */
+const invoker = { commandfor: MENU_ID, command: "show-modal" };
+
 /** Opens the menu. Any number of these can live anywhere on the page. */
 export function MenuButton({ children, className, label, focus }: MenuButtonProps) {
+  // Script opens it first where it can, to put focus where the button asked; the invoker then finds it open.
   function open() {
     const dialog = document.getElementById(MENU_ID) as HTMLDialogElement | null;
-    if (!dialog || dialog.open) return;
-    dialog.showModal();
+    if (!dialog) return;
+    if (!dialog.open) dialog.showModal();
     if (focus) dialog.querySelector<HTMLElement>(focus)?.focus();
   }
 
   return (
-    <button type="button" className={className} aria-haspopup="dialog" aria-label={label} onClick={open}>
+    <button type="button" className={className} aria-haspopup="dialog" aria-label={label} onClick={open} {...invoker}>
       {children}
     </button>
   );

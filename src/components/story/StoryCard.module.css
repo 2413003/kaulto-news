@@ -80,6 +80,12 @@
   aspect-ratio: 16 / 9;
 }
 
+/* A list may cap its picture story's height; the set width makes the cap crop the picture, not narrow it. */
+.card[data-variant="top"] .media {
+  inline-size: 100%;
+  max-block-size: var(--media-max, none);
+}
+
 .card[data-variant="feature"] {
   row-gap: 14px;
 }

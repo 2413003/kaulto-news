@@ -516,5 +516,3 @@ export const photos = {
     },
   },
 } as const satisfies Record<string, Photo>;
-
-export type PhotoKey = keyof typeof photos;

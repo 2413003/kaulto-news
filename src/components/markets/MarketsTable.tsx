@@ -27,9 +27,8 @@ export function MarketsTable({ instruments, note }: { instruments: readonly Inst
               Net change
             </th>
             <th scope="col">Change</th>
-            <th scope="col" className={styles.trend}>
-              <span className="sr-only">Today</span>
-            </th>
+            {/* The sparklines are for the eye only: the column is kept out of the table a screen reader reads. */}
+            <th className={styles.trend} aria-hidden="true" />
           </tr>
         </thead>
         <tbody>
@@ -45,7 +44,7 @@ export function MarketsTable({ instruments, note }: { instruments: readonly Inst
               <td className={styles.move}>
                 <Change value={item.changePct} text={item.changeText} />
               </td>
-              <td className={styles.trend}>
+              <td className={styles.trend} aria-hidden="true">
                 <Sparkline values={item.series} width={56} height={18} />
               </td>
             </tr>

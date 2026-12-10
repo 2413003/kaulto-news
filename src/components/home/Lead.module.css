@@ -144,9 +144,9 @@
 
 /*
  * Desktop: the picture is 16:9 unless the window is short, when it gives up
- * just enough height to keep the headline on the first screen. 310px is what
- * sits around it there: the masthead above (up to 175px) and the label and a
- * two-line headline beneath.
+ * just enough height to keep the headline on the first screen. The limit is
+ * set by the grid the lead sits in (TopStories), which crops the rail's
+ * picture to match.
  */
 @media (width >= 64em) {
   /* If the rail beside the lead is the taller, the related links sit at the column's foot, level with it. */
@@ -161,10 +161,17 @@
   /* A set width, so a clamped height crops the picture, not narrows it. */
   .media {
     inline-size: 100%;
-    max-block-size: max(320px, calc(100svb - 310px));
+    max-block-size: var(--lead-media-max, none);
   }
 
   .headline {
     max-inline-size: 20em;
+  }
+}
+
+/* The bullet is a background, which forced colours would blank: give it the link's colour. */
+@media (forced-colors: active) {
+  .related a::before {
+    background: LinkText;
   }
 }

@@ -53,7 +53,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <a className="skip-link" href="#main">
+        {/* Also where "Back to top" lands, so keyboard focus returns to the start of the page with the scroll. */}
+        <a id="top" className="skip-link" href="#main">
           Skip to content
         </a>
         <Header />

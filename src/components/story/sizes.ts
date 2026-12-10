@@ -21,7 +21,7 @@ const DESKTOP_NARROW = "(min-width: 64em)";
 const TABLET = "(min-width: 48em)";
 
 const SLOTS = {
-  /** The lead: 8 of 12 columns on desktop, full width on tablets, edge to edge on phones. Always 16:9. */
+  /** The lead: 8 of 12 columns on desktop, full width on tablets, edge to edge on phones. 16:9, cropped shorter on desktop when the window is short. */
   lead: [
     [DESKTOP_XL, "950px", 16 / 9],
     [DESKTOP_WIDE, "843px", 16 / 9],

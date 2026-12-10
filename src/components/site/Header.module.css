@@ -173,8 +173,10 @@
     border-block-end: 1px solid var(--rule);
   }
 
+  /* A floor, not a fixed height: the row grows if the reader's text does. */
   .top {
-    block-size: 60px;
+    block-size: auto;
+    min-block-size: 60px;
   }
 
   .tools {
@@ -205,6 +207,8 @@
 
   /* Row two: the sections, ruled off beneath in ink. This is the row that sticks. */
   .navBar {
+    /* As tall as the small nameplate when the reader's text is enlarged. */
+    --nav-h: max(40px, 1.3125rem);
     position: sticky;
     inset-block-start: 0;
     z-index: 50;
@@ -216,23 +220,34 @@
   .navInner {
     display: flex;
     align-items: center;
-    block-size: 40px;
+    block-size: var(--nav-h);
   }
 
+  /*
+   * The list takes the room between the nameplate and the date or Subscribe.
+   * If enlarged or widely spaced text needs more than that, it scrolls, and
+   * focus brings a link into view, rather than slide under its neighbours.
+   * The 6px either side keeps the end links' focus rings inside the scroller.
+   */
   .nav {
+    flex: 1 1 0;
     min-inline-size: 0;
-    margin-inline-end: auto;
+    margin-inline: -6px 10px;
+    padding-inline: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
   .nav ul {
     display: flex;
     gap: 22px;
+    inline-size: max-content;
   }
 
   .nav a {
     display: inline-flex;
     align-items: center;
-    block-size: 40px;
+    block-size: var(--nav-h);
     margin-inline: -6px;
     padding-inline: 6px;
     font-size: 0.875rem;
@@ -251,6 +266,7 @@
   .date,
   .navBar .stuckEnd {
     display: none;
+    flex: none;
   }
 
   /*
@@ -264,22 +280,27 @@
     transition: grid-template-columns 180ms ease-out;
   }
 
+  /* Reaches 10px into the margin, so the menu button's box, and its focus ring, are inside what is clipped. */
   .stuckStart > div {
     display: flex;
     align-items: center;
-    gap: 4px;
     min-inline-size: 0;
+    margin-inline-start: -10px;
+    padding-inline-start: 10px;
     overflow: hidden;
   }
 
   .stuckStart .tool {
+    block-size: var(--nav-h);
     padding-inline: 0;
     margin-inline-start: -10px;
   }
 
+  /* 6px before the K, as the section links have before their first letter, for the ring. */
   .navMark {
-    block-size: 40px;
-    padding-inline-end: 24px;
+    block-size: var(--nav-h);
+    margin-inline-start: -2px;
+    padding-inline: 6px 24px;
     font-size: 1.3125rem;
   }
 

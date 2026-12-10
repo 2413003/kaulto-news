@@ -52,14 +52,19 @@ the words.
 On phones and tablets the nameplate bar stays at the top of the window. On desktop it scrolls
 away and the section row sticks instead; while it is stuck it gains a small nameplate, the menu
 button and Subscribe (`src/components/site/StickyBar.tsx` watches for that with an
-IntersectionObserver, not a scroll listener).
+IntersectionObserver, not a scroll listener). The menu opens from a plain button with the
+platform's `commandfor` invoker, so it works before the page's script has loaded and without it.
+If enlarged or widely spaced text leaves the section list too little room, the list scrolls
+rather than slide under the date or Subscribe.
 
 ### The first screen
 
 On desktop the masthead, the ribbon, the lead picture and its headline fit one screen. The lead
 picture is 16:9 unless the window is short, when it gives up just enough height (never width) to
-keep the headline above the fold. If the rail beside the lead is the taller of the two, the
-lead's related links sit at the foot of the column, level with the rail's last story.
+keep the headline above the fold; the rail's picture is cropped in step with it, and the
+allowance is in rem, so it holds when the reader's text is larger. The lead and the rail always
+end level: if the rail is the taller, the lead's related links sit at the foot of the column;
+if the lead is, the rail shares the difference out as equal space around its rules.
 
 ### Phones
 

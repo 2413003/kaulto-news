@@ -29,12 +29,8 @@ export function Lists({ latest, mostRead }: { latest: readonly Story[]; mostRead
             <li key={story.id}>
               <Row
                 story={story}
-                lead={
-                  // The list is ordered, so the numeral is already announced.
-                  <span className={styles.rank} aria-hidden="true">
-                    {index + 1}
-                  </span>
-                }
+                // Read out as well as shown: the list has no markers of its own.
+                lead={<span className={styles.rank}>{index + 1}</span>}
               />
             </li>
           ))}
