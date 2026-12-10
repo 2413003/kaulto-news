@@ -55,7 +55,7 @@ export interface Story {
   kind: StoryKind;
   /** Reading time, in minutes. */
   minutes?: number;
-  /** When it was published, London time ("16:48"). Only the Latest list prints it. */
+  /** When it was published, London time ("16:48"). Printed by the lead, the lists and the ruled rows; picture cards go without. */
   time?: string;
   author?: Author;
   photo: Photo;

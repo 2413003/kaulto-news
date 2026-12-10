@@ -7,12 +7,10 @@ interface SectionHeaderProps {
   title: string;
   /** Where the title leads. Omit for modules that are not a section front. */
   href?: string;
-  /** A quiet line at the far end, e.g. when the data was last updated. */
-  note?: string;
 }
 
 /** A solid ink rule and a bold title that is itself the way into the section. Every titled module opens with it. */
-export function SectionHeader({ id, title, href, note }: SectionHeaderProps) {
+export function SectionHeader({ id, title, href }: SectionHeaderProps) {
   return (
     <div className={styles.header}>
       <h2 id={id} className="t-title">
@@ -27,7 +25,6 @@ export function SectionHeader({ id, title, href, note }: SectionHeaderProps) {
           title
         )}
       </h2>
-      {note ? <p className={`t-meta ${styles.note}`}>{note}</p> : null}
     </div>
   );
 }

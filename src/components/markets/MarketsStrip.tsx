@@ -24,7 +24,7 @@ export function MarketsStrip({ instruments }: { instruments: readonly Instrument
                   {item.name}
                 </span>
                 <span className={styles.figures} aria-hidden="true">
-                  <span className={styles.value}>{item.value}</span>
+                  <span>{item.value}</span>
                   <Change value={item.changePct} text={item.changeText} className={styles.change} />
                 </span>
               </Link>

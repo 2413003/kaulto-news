@@ -31,14 +31,6 @@ export function linePath(points: readonly Point[]): string {
   return points.map(([x, y], i) => `${i === 0 ? "M" : "L"}${x} ${y}`).join(" ");
 }
 
-/** The same line closed down to the baseline, for a light area wash. */
-export function areaPath(points: readonly Point[], height: number): string {
-  if (points.length === 0) return "";
-  const first = points[0];
-  const last = points[points.length - 1];
-  return `${linePath(points)} L${last[0]} ${height} L${first[0]} ${height} Z`;
-}
-
 /** Round axis ticks that cover [min, max] in about `target` steps. */
 export function niceTicks(min: number, max: number, target = 4): number[] {
   const span = max - min || 1;

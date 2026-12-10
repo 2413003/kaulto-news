@@ -138,6 +138,11 @@
     border: 0;
   }
 
+  .table tbody .net,
+  .table tbody .trend {
+    display: none;
+  }
+
   .table tbody th {
     flex: 0 0 100%;
     white-space: normal;

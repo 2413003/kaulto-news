@@ -66,7 +66,7 @@ export default function Credits() {
         ))}
       </ul>
       <Link href="/" className={styles.back}>
-        Back to today’s edition
+        Back to the front page
       </Link>
     </main>
   );

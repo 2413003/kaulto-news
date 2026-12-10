@@ -16,7 +16,7 @@ export default function NotFound() {
         account pages will appear here as they are added.
       </p>
       <Link href="/" className={styles.back}>
-        Back to today’s edition
+        Back to the front page
       </Link>
     </main>
   );

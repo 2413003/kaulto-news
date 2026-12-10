@@ -18,7 +18,7 @@ export default function NewsletterThanks() {
         been stored and you will not receive anything.
       </p>
       <Link href="/" className={styles.back}>
-        Back to today’s edition
+        Back to the front page
       </Link>
     </main>
   );

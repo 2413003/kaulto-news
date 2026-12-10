@@ -39,11 +39,13 @@ In page order:
 | Sign-off | The newsletter form, then a line that says the page has ended | `src/components/home/SignOff.tsx` |
 | Footer | The nameplate, four columns of links, the legal line and the theme switch, on an ink band | `src/components/site/Footer.tsx` |
 
-Outside the lead, every story is the same card (`src/components/story/StoryCard.tsx`) in one of
-five forms: a feature, the rail's picture story, a picture card, a row with a thumbnail, and a
-compact row. Each has a label line (the kicker and, where it helps, the time), a headline and a
-picture. The headline link is stretched over the card, so a story is one tab stop and the
-picture is as clickable as the words.
+The rail, the card rows, the Markets stories and the section blocks all use one card
+(`src/components/story/StoryCard.tsx`) in one of five forms: a feature, the rail's picture
+story, a picture card, a row with a thumbnail, and a compact row. The lead, the long read,
+Opinion and the two lists have markup of their own, built the same way. Every story has a label
+line (the kicker and, where it helps, the time), a headline and a picture, and its headline link
+is stretched over the whole story, so a story is one tab stop and the picture is as clickable as
+the words.
 
 ### The masthead
 
@@ -54,16 +56,18 @@ IntersectionObserver, not a scroll listener).
 
 ### The first screen
 
-On desktop the masthead, the ribbon, the lead picture, its headline and its standfirst fit one
-screen. The lead picture is 16:9 unless the window is short, when it gives up height (never
-width) so the words stay above the fold.
+On desktop the masthead, the ribbon, the lead picture and its headline fit one screen. The lead
+picture is 16:9 unless the window is short, when it gives up just enough height (never width) to
+keep the headline above the fold. If the rail beside the lead is the taller of the two, the
+lead's related links sit at the foot of the column, level with the rail's last story.
 
 ### Phones
 
 One column. The lead picture runs edge to edge; after it each group opens with one full-width
 picture story and continues as ruled rows with a thumbnail on the right. The ribbon scrolls
-sideways. If the window is under 20em wide (a phone with much larger text), the markets table
-and the two lists stack so nothing runs off the screen.
+sideways. On the narrowest phones the time or numeral in the two lists moves above the headline,
+and if the window is under 20em wide (a phone with much larger text) the markets table and the
+lists stack so nothing runs off the screen.
 
 ### Design tokens
 
@@ -105,6 +109,7 @@ the dark theme. A market move is always coded three ways: a triangle, a sign and
 Everything a reader sees comes from `src/content`:
 
 - `stories.ts`: the story pool (headline, standfirst, kicker, time, section, photograph).
+- `photos.ts`: the photographs (file, alt text, focal point, average colour, credit).
 - `edition.ts`: which story runs where, and the page's date and times. `getEdition()` is the one
   function the page calls; it is cached for an hour (`'use cache'`), which keeps the homepage a
   static prerender. Point it at a CMS or feed and the components need no changes.
@@ -122,7 +127,8 @@ saying that sign-up is not open yet: connect it to a mailing list there.
 - WCAG 2.2 AA is the target: a skip link, landmarks and a heading per module, one tab stop per
   story, visible focus everywhere, touch targets 44px tall on phones, and text that reflows at
   320px, at 400% zoom and at twice the default text size. Where a block is mirrored, the tab
-  order follows what is on screen. The menu is a native `<dialog>`.
+  order follows what is on screen in browsers that support `reading-flow`, and the source order
+  elsewhere. The menu is a native `<dialog>`.
 - Nothing on the page moves unless the reader moves it: no tickers, carousels or autoplay.
   `prefers-reduced-motion` removes the little motion there is.
 - Client JavaScript is limited to five small islands: the theme switch, the menu, the sticky

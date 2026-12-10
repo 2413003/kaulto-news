@@ -10,18 +10,37 @@
 .toggle svg {
   grid-area: 1 / 1;
   fill: none;
+  stroke: currentColor;
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-/* The sun is offered in the dark palette, the moon in the light one. */
+/*
+ * The moon is offered on a light page, the sun on a dark one. The page's theme
+ * decides (the reader's choice if there is one, else the system's), not the
+ * palette around the button: the footer is dark on a light page too.
+ */
 .sun {
-  stroke: light-dark(transparent, currentColor);
+  display: none;
 }
 
-.moon {
-  stroke: light-dark(currentColor, transparent);
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .sun {
+    display: block;
+  }
+
+  :root:not([data-theme="light"]) .moon {
+    display: none;
+  }
+}
+
+:root[data-theme="dark"] .sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .moon {
+  display: none;
 }
 
 @media (hover: hover) {
@@ -34,9 +53,5 @@
   .sun,
   .moon {
     stroke: ButtonText;
-  }
-
-  .sun {
-    display: none;
   }
 }

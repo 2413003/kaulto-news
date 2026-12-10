@@ -1,12 +1,10 @@
-import { areaPath, linePath, seriesToPoints } from "@/lib/charts";
+import { linePath, seriesToPoints } from "@/lib/charts";
 
 interface SparklineProps {
   values: readonly number[];
   /** Rendered size in CSS pixels. The SVG is never stretched, so the end dot stays round. */
   width?: number;
   height?: number;
-  /** Adds a light wash under the line. */
-  area?: boolean;
   className?: string;
 }
 
@@ -15,7 +13,7 @@ interface SparklineProps {
  * always printed next to it, so it is hidden from assistive technology.
  * Colour comes from CSS `color` on the element or an ancestor.
  */
-export function Sparkline({ values, width = 64, height = 20, area = false, className }: SparklineProps) {
+export function Sparkline({ values, width = 64, height = 20, className }: SparklineProps) {
   const dot = 2.25;
   const points = seriesToPoints(values, width - dot * 2, height, dot + 1).map(
     ([x, y]) => [x + dot, y] as const,
@@ -32,7 +30,6 @@ export function Sparkline({ values, width = 64, height = 20, area = false, class
       aria-hidden="true"
       focusable="false"
     >
-      {area ? <path d={areaPath(points, height)} fill="currentColor" opacity="0.12" /> : null}
       <path
         d={linePath(points)}
         fill="none"

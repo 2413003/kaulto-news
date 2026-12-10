@@ -1,7 +1,6 @@
 .band {
   padding-block: var(--band-pad);
   background: var(--ground-soft);
-  --surface: var(--ground-soft);
 }
 
 .list {
@@ -96,6 +95,18 @@
 
   .item {
     grid-template-columns: minmax(0, 1fr) 72px;
+  }
+}
+
+/* Two by two: a hairline across both columns, midway between the rows. */
+@media (48em <= width < 75em) {
+  .list li:nth-child(3)::after {
+    content: "";
+    position: absolute;
+    inset-block-start: -14px;
+    inset-inline: 0 calc(-100% - var(--gutter));
+    border-block-start: 1px solid var(--rule);
+    pointer-events: none;
   }
 }
 

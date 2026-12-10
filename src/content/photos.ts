@@ -1,4 +1,4 @@
-// Generated from the picture desk's selection. Edit the selection, not this file.
+// The photographs on the page: file, alt text, focal point, average colour and credit. Sample content, like the stories.
 import type { Photo } from "./types";
 
 import leadSkyline from "./photos/lead-skyline.jpg";

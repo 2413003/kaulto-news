@@ -21,7 +21,9 @@
 
 /*
  * Desktop: six columns each, a vertical hairline in the gutter. The three rows
- * share the feature's height, so both columns end on the same line.
+ * share the feature's height, so both columns end on the same line. The rules
+ * between rows are drawn in the gaps, not inside the rows, so the rows (and the
+ * pictures that fill them) are exactly equal.
  */
 @media (width >= 64em) {
   .grid {
@@ -33,6 +35,7 @@
     position: relative;
     grid-template-rows: repeat(3, 1fr);
     align-content: stretch;
+    row-gap: 37px;
     padding-block-start: 0;
     border-block-start: 0;
   }
@@ -47,16 +50,22 @@
 
   /* A grid, so the story inside is as tall as its row. */
   .list li {
+    position: relative;
     display: grid;
   }
 
   .list li + li {
     margin-block-start: 0;
-    padding-block-start: 18px;
+    padding-block-start: 0;
+    border-block-start: 0;
   }
 
-  .list li:not(:last-child) {
-    padding-block-end: 18px;
+  .list li + li::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: -19px;
+    border-block-start: 1px solid var(--rule);
   }
 
   /*

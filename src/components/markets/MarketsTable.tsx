@@ -7,9 +7,10 @@ import { Change } from "./Change";
 import styles from "./MarketsTable.module.css";
 
 /**
- * The markets table: last price, the day's move in the instrument's own units
- * and in per cent, and the shape of the session. A real table, so the figures
- * line up and a screen reader can read across a row.
+ * The markets table: last price, the day's move in the instrument's own units,
+ * the move as the market quotes it (per cent; basis points for a yield) and the
+ * shape of the session. A real table, so the figures line up and a screen
+ * reader can read across a row.
  */
 export function MarketsTable({ instruments, note }: { instruments: readonly Instrument[]; note: string }) {
   return (
@@ -23,9 +24,9 @@ export function MarketsTable({ instruments, note }: { instruments: readonly Inst
             </th>
             <th scope="col">Last</th>
             <th scope="col" className={styles.net}>
-              Change
+              Net change
             </th>
-            <th scope="col">% change</th>
+            <th scope="col">Change</th>
             <th scope="col" className={styles.trend}>
               <span className="sr-only">Today</span>
             </th>
@@ -42,7 +43,7 @@ export function MarketsTable({ instruments, note }: { instruments: readonly Inst
               <td>{item.value}</td>
               <td className={`${styles.net} ${styles.move}`}>{netChange(item)}</td>
               <td className={styles.move}>
-                <Change value={item.changePct} />
+                <Change value={item.changePct} text={item.changeText} />
               </td>
               <td className={styles.trend}>
                 <Sparkline values={item.series} width={56} height={18} />

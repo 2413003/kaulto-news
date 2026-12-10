@@ -41,6 +41,18 @@
   }
 }
 
+/* Two by two: a hairline across both columns, midway between the rows. */
+@media (48em <= width < 64em) {
+  .row[data-columns="4"] li:nth-child(3)::after {
+    content: "";
+    position: absolute;
+    inset-block-start: -14px;
+    inset-inline: 0 calc(-100% - var(--gutter));
+    border-block-start: 1px solid var(--rule);
+    pointer-events: none;
+  }
+}
+
 /* Desktop: all in one row. */
 @media (width >= 64em) {
   .row[data-columns="4"] {

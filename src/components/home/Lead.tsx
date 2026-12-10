@@ -6,7 +6,7 @@ import styles from "./Lead.module.css";
 /**
  * The lead: the day's main picture with its headline beneath it, never on it,
  * then the standfirst and two related headlines. The picture gives up height on
- * short windows so the headline stays on the first screen.
+ * short windows, just enough to keep the headline on the first screen.
  */
 export function Lead({ story, related }: { story: Story; related: readonly RelatedLink[] }) {
   const { photo } = story;

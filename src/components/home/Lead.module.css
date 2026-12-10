@@ -82,6 +82,7 @@
   font-size: 0.875rem;
   line-height: 1.43;
   font-weight: 600;
+  text-wrap: balance;
 }
 
 /* A square bullet, drawn: the same ink as the headline. */
@@ -143,14 +144,24 @@
 
 /*
  * Desktop: the picture is 16:9 unless the window is short, when it gives up
- * height so the headline and standfirst stay on the first screen. 426px is
- * what sits around it there: the masthead (143px) and the words beneath.
+ * just enough height to keep the headline on the first screen. 310px is what
+ * sits around it there: the masthead above (up to 175px) and the label and a
+ * two-line headline beneath.
  */
 @media (width >= 64em) {
+  /* If the rail beside the lead is the taller, the related links sit at the column's foot, level with it. */
+  .lead {
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .related {
+    align-self: end;
+  }
+
   /* A set width, so a clamped height crops the picture, not narrows it. */
   .media {
     inline-size: 100%;
-    max-block-size: max(320px, calc(100svb - 426px));
+    max-block-size: max(320px, calc(100svb - 310px));
   }
 
   .headline {

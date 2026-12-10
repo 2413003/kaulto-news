@@ -37,8 +37,9 @@ export function SignOff({ storyCount, updated }: SignOffProps) {
         </form>
       </div>
       <p className={`t-meta ${styles.end}`}>
-        End of today’s front page · {storyCount} stories · Updated {updated} ·{" "}
-        <a href="#top">Back to top</a>
+        {/* Each item carries its own separator and does not break inside, so no line starts with a dot. */}
+        <span>End of today’s front page ·</span> <span>{storyCount} stories ·</span>{" "}
+        <span>Updated {updated} ·</span> <a href="#top">Back to top</a>
       </p>
     </section>
   );

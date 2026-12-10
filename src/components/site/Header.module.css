@@ -233,10 +233,19 @@
     display: inline-flex;
     align-items: center;
     block-size: 40px;
+    margin-inline: -6px;
+    padding-inline: 6px;
     font-size: 0.875rem;
     font-weight: 600;
     letter-spacing: -0.005em;
     white-space: nowrap;
+  }
+
+  /* The links fill the row's height: the ring is drawn inside, so it is whole when the row is stuck to the window's edge. */
+  .nav a:focus-visible,
+  .navMark:focus-visible,
+  .stuckStart .tool:focus-visible {
+    outline-offset: -2px;
   }
 
   .date,
@@ -278,6 +287,17 @@
     grid-template-columns: 1fr;
     visibility: visible;
   }
+
+  .navBar[data-stuck] .stuckEnd {
+    display: inline-flex;
+    min-block-size: 28px;
+    padding-inline: 12px;
+    font-size: 0.75rem;
+  }
+
+  .navBar .stuckEnd::after {
+    inset: -8px 0;
+  }
 }
 
 @media (width >= 75em) {
@@ -295,17 +315,6 @@
   /* Stuck: the date gives way to Subscribe. Neither moves anything else in the row. */
   .navBar[data-stuck] .date {
     display: none;
-  }
-
-  .navBar[data-stuck] .stuckEnd {
-    display: inline-flex;
-    min-block-size: 28px;
-    padding-inline: 12px;
-    font-size: 0.75rem;
-  }
-
-  .navBar .stuckEnd::after {
-    inset: -8px 0;
   }
 }
 

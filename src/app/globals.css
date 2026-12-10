@@ -220,14 +220,16 @@ h4 {
  * 700 from 20px up, 600 below, 400 for standfirsts. Sentence case throughout.
  * Sora is wide and tall for its size: display sizes are tracked tighter and
  * nothing is set above 40px. Sizes are in rem, so they follow the reader's
- * text size; nothing outside this list sets a headline size.
+ * text size. A few modules step a headline between two of these sizes where a
+ * column is narrow or wide; they say so where they do.
  */
 
 .t-xl,
 .t-l,
 .t-m,
 .t-s,
-.t-xs {
+.t-xs,
+.t-title {
   text-wrap: balance;
   overflow-wrap: break-word;
 }
@@ -342,10 +344,6 @@ h4 {
     font-size: 1.125rem;
     line-height: 1.278;
     letter-spacing: -0.012em;
-  }
-
-  .t-dek {
-    font-size: 1rem;
   }
 }
 

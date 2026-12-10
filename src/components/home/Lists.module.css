@@ -73,7 +73,32 @@
   }
 }
 
-/* Very large text on a phone: the words take the row, the time or numeral sits above them. */
+/* The narrowest phones: the time or numeral sits above the words, so the headline has the column to itself. */
+@media (width < 22.5em) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) 64px;
+    row-gap: 2px;
+  }
+
+  .time,
+  .rank {
+    grid-area: 1 / 1;
+  }
+
+  .text {
+    grid-area: 2 / 1;
+  }
+
+  .media {
+    grid-area: 1 / 2 / span 2;
+  }
+
+  .rank {
+    font-size: 1.25rem;
+  }
+}
+
+/* Very large text on a phone: the thumbnail gives its room to the words as well. */
 @media (width < 20em) {
   .row {
     grid-template-columns: minmax(0, 1fr);

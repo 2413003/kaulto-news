@@ -1,6 +1,6 @@
 /*
   Line chart. Colours come from the theme tokens of whatever surface the chart sits on,
-  so it recolours in dark mode and inside inverse bands without any chart-specific theme.
+  so it recolours in the dark theme without any chart-specific theme.
   Mark specs: a 3px line for the highlighted series and 1.5px for the rest, 8px end dots
   with a 2px surface ring, hairline solid gridlines,
   labels in text colours (never the series colour).
@@ -10,7 +10,7 @@
   --chart-muted: var(--chart-line-muted, var(--ink-2));
   container-type: inline-size;
   display: grid;
-  gap: var(--space-3, 12px);
+  gap: 12px;
   margin: 0;
   font-family: var(--font-sans), sans-serif;
   font-size: 12px;
@@ -189,7 +189,7 @@
   gap: 4px;
   padding: 10px 12px;
   border: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
-  border-radius: var(--radius-control, 6px);
+  border-radius: var(--radius-control);
   background: var(--chart-surface);
   color: var(--ink-2);
   font-size: 13px;
@@ -209,8 +209,6 @@
 .tooltipTitle {
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .tooltipRow {

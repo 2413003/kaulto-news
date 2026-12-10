@@ -63,6 +63,11 @@
   text-wrap: balance;
 }
 
+/* Each item moves to the next line whole; only an item wider than the line breaks inside. */
+.end span {
+  display: inline-block;
+}
+
 .end a {
   /* A 44px target on a 16px line. */
   display: inline-block;

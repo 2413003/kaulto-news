@@ -48,7 +48,9 @@
     column-gap: var(--gutter);
   }
 
+  /* Beside the table the chart keeps its wide shape, even where its column is under the chart's own narrow threshold. */
   .chart {
+    --chart-ratio-narrow: 2.1 / 1;
     grid-column: span 7;
   }
 

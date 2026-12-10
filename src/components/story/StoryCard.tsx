@@ -9,7 +9,7 @@ import styles from "./StoryCard.module.css";
  * "top":     the picture story at the head of a list. 16:9, a medium headline.
  * "card":    one of a row of four. A 3:2 picture over the headline.
  * "row":     a line in a section's list: headline with a 3:2 thumbnail beside it.
- * "compact": a line in a tight list (the rail, Latest): headline with a square thumbnail.
+ * "compact": a line in a tight list (the rail, the Markets stories): headline with a square thumbnail.
  *
  * On phones every variant but "feature" and "top" becomes the same ruled row,
  * headline left and square thumbnail right, unless `phoneCard` keeps it a picture.
@@ -38,9 +38,11 @@ const HEADLINE_CLASS: Record<CardVariant, string> = {
 };
 
 /**
- * Every story on the page is one of these: a label, a headline and a picture.
- * The headline link is stretched over the whole card, so each story is a single
- * tab stop and the picture is as clickable as the words.
+ * The story card used by the rail, the card rows, the Markets stories and the
+ * section blocks: a label, a headline and a picture. (The lead, the long read,
+ * Opinion and the two lists have markup of their own, built the same way.) The
+ * headline link is stretched over the whole card, so each story is a single tab
+ * stop and the picture is as clickable as the words.
  */
 export function StoryCard({
   story,

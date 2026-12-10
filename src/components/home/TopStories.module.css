@@ -107,9 +107,3 @@
   }
 }
 
-/* Between 64em and 75em the rail is narrow: its thumbnails step down. */
-@media (64em <= width < 75em) {
-  .rail {
-    --thumb: 72px;
-  }
-}

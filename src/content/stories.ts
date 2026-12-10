@@ -12,7 +12,7 @@ export const stories = {
     section: "Markets",
     kicker: "Capital flows",
     headline: "Investors redraw the map of global capital as the era of cheap money ends",
-    dek: "A decade of near-zero rates sent money to every corner of the world. The cities that gained most now have the most to lose.",
+    dek: "Fifteen years of near-zero rates sent money to every corner of the world. The cities that gained most now have the most to lose.",
     kind: "analysis",
     minutes: 9,
     time: "15:10",
@@ -92,10 +92,10 @@ export const stories = {
   },
   glacier: {
     id: "glacier",
-    href: "/climate/insurers-redraw-the-map-of-climate-risk-and-pull-back-from-the-coast",
+    href: "/climate/insurers-pull-back-from-the-coast-as-climate-risk-is-repriced",
     section: "Climate",
     kicker: "Insurance",
-    headline: "Insurers redraw the map of climate risk and pull back from the coast",
+    headline: "Insurers pull back from the coast as climate risk is repriced",
     dek: "Some places are becoming too expensive to protect.",
     kind: "analysis",
     minutes: 7,
@@ -284,10 +284,10 @@ export const stories = {
   },
   port: {
     id: "port",
-    href: "/world/the-ports-quietly-redrawing-the-map-of-global-trade",
+    href: "/world/the-ports-quietly-gaining-as-global-trade-changes-course",
     section: "World",
     kicker: "Trade",
-    headline: "The ports quietly redrawing the map of global trade",
+    headline: "The ports quietly gaining as global trade changes course",
     dek: "New hubs are winning cargo from routes that ruled for decades.",
     kind: "analysis",
     minutes: 6,
@@ -396,4 +396,3 @@ export const stories = {
   },
 } as const satisfies Record<string, Story>;
 
-export type StoryId = keyof typeof stories;
