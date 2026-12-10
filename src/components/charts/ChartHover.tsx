@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
-import type { ChartSeries } from "@/content/types";
+import type { ChartSeries } from "./LineChart";
 import styles from "./LineChart.module.css";
 
 interface ChartHoverProps {
@@ -12,14 +12,18 @@ interface ChartHoverProps {
   domain: readonly [min: number, max: number];
 }
 
+/** About a month of trading days: the step for Page Up and Page Down. */
+const PAGE = 21;
+
 /**
- * The chart's hover layer: a crosshair that snaps to the nearest month and one
- * read-out listing every series at that month. Works with pointer, touch and
- * the arrow keys. It adds to the chart; every value is also in the data table.
+ * The chart's hover layer: a crosshair that snaps to the nearest day and one
+ * read-out listing every series on that day. Works with pointer, touch and the
+ * keyboard: the arrow keys move a day, Page Up and Page Down about a month.
+ * It adds to the chart; the month-end values are also in the data table.
  *
- * To assistive technology it is a slider over the months whose value text is
- * the read-out, so screen readers pass the arrow keys through and announce each
- * month's figures without a separate live region.
+ * To assistive technology it is a slider over the days whose value text is the
+ * read-out, so screen readers pass the keys through and announce each day's
+ * figures without a separate live region.
  */
 export function ChartHover({ labels, series, highlight, domain }: ChartHoverProps) {
   const [index, setIndex] = useState<number | null>(null);
@@ -35,6 +39,8 @@ export function ChartHover({ labels, series, highlight, domain }: ChartHoverProp
     const current = index ?? last;
     if (event.key === "ArrowLeft" || event.key === "ArrowDown") setIndex(Math.max(0, current - 1));
     else if (event.key === "ArrowRight" || event.key === "ArrowUp") setIndex(Math.min(last, current + 1));
+    else if (event.key === "PageDown") setIndex(Math.max(0, current - PAGE));
+    else if (event.key === "PageUp") setIndex(Math.min(last, current + PAGE));
     else if (event.key === "Home") setIndex(0);
     else if (event.key === "End") setIndex(last);
     else if (event.key === "Escape") setIndex(null);
@@ -58,7 +64,7 @@ export function ChartHover({ labels, series, highlight, domain }: ChartHoverProp
       className={styles.hover}
       tabIndex={0}
       role="slider"
-      aria-label="Month"
+      aria-label="Date"
       aria-orientation="horizontal"
       aria-valuemin={0}
       aria-valuemax={last}
@@ -66,7 +72,7 @@ export function ChartHover({ labels, series, highlight, domain }: ChartHoverProp
       aria-valuetext={valueText}
       onPointerMove={fromPointer}
       onPointerDown={fromPointer}
-      // A touch ends with a pointerleave and then a focus: keep the month that was tapped.
+      // A touch ends with a pointerleave and then a focus: keep the day that was tapped.
       onPointerLeave={(event) => {
         if (event.pointerType === "mouse") setIndex(null);
       }}

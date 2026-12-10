@@ -26,6 +26,16 @@
   border-inline-start: 1px solid var(--rule);
 }
 
+/* Shown only when the figures are made up (MARKET_DATA_PROVIDERS=sample): said first, before any number. */
+.sample {
+  padding-block: 5px;
+  border-block-end: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-size: 0.6875rem;
+  line-height: 1.36;
+  font-weight: 600;
+}
+
 /*
  * Phones and tablets: the name over the value and its move. Positioned, so the
  * hidden screen-reader text inside is clipped with its cell when the row scrolls.

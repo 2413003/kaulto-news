@@ -70,6 +70,11 @@
   }
 }
 
+/* The line over the ribbon that marks made-up figures is extra height above the lead; the first screen allows for it. */
+:root:has([data-ribbon-note]) {
+  --ribbon-note-h: calc(0.935rem + 11px);
+}
+
 @media (width >= 75em) {
   :root {
     --margin: 40px;

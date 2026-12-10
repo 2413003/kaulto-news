@@ -1,18 +1,28 @@
 import { useId } from "react";
 import { linePath, niceTicks, seriesToPoints, spreadLabels } from "@/lib/charts";
-import type { ChartSeries } from "@/content/types";
 import { ChartHover } from "./ChartHover";
 import styles from "./LineChart.module.css";
+
+export interface ChartSeries {
+  name: string;
+  /** One value per point, oldest first. */
+  values: readonly number[];
+}
 
 interface LineChartProps {
   /** What the chart shows (not the conclusion): used as the accessible name. */
   title: string;
-  /** Unit or caveat printed under the chart, e.g. "Rebased to 100. Sample data." */
+  /** Unit, base and source, printed under the chart. */
   note: string;
+  /** One label per point, as the read-out prints it: "12 Mar". */
   labels: readonly string[];
   series: readonly ChartSeries[];
+  /** The names along the axis, each at the index of the point it marks. */
+  ticks: readonly { label: string; at: number }[];
   /** The one series drawn in the accent colour; the rest recede to grey. */
   highlight: string;
+  /** The table view: a few rows of the same data. */
+  table: readonly { label: string; values: readonly number[] }[];
   className?: string;
 }
 
@@ -24,11 +34,12 @@ const VIEW_H = 1000;
  * scale); every label is HTML positioned by percentage, so type stays the same size
  * at any width instead of shrinking with the drawing.
  */
-export function LineChart({ title, note, labels, series, highlight, className }: LineChartProps) {
+export function LineChart({ title, note, labels, series, ticks: xTicks, highlight, table, className }: LineChartProps) {
   const titleId = useId();
   const all = series.flatMap((s) => s.values);
   const ticks = niceTicks(Math.min(...all), Math.max(...all), 4);
   const domain = [ticks[0], ticks[ticks.length - 1]] as const;
+  const lastIndex = Math.max(1, labels.length - 1);
   const toPct = (v: number) => (1 - (v - domain[0]) / (domain[1] - domain[0])) * 100;
 
   // Direct labels at the line ends, nudged apart so they never collide.
@@ -120,9 +131,14 @@ export function LineChart({ title, note, labels, series, highlight, className }:
         </div>
 
         <div className={styles.xAxis} aria-hidden="true">
-          {labels.map((label, i) => (
-            <span key={label} className={styles.xTick} data-minor={i % 2 === 1 ? "" : undefined}>
-              {label}
+          {xTicks.map((tick, i) => (
+            <span
+              key={tick.at}
+              className={styles.xTick}
+              style={{ left: `${(tick.at / lastIndex) * 100}%` }}
+              data-minor={i % 2 === 1 ? "" : undefined}
+            >
+              {tick.label}
             </span>
           ))}
         </div>
@@ -137,7 +153,7 @@ export function LineChart({ title, note, labels, series, highlight, className }:
             <caption className={styles.srOnly}>{title}</caption>
             <thead>
               <tr>
-                <th scope="col">Month</th>
+                <th scope="col">Date</th>
                 {series.map((s) => (
                   <th key={s.name} scope="col">
                     {s.name}
@@ -146,11 +162,11 @@ export function LineChart({ title, note, labels, series, highlight, className }:
               </tr>
             </thead>
             <tbody>
-              {labels.map((label, i) => (
-                <tr key={label}>
-                  <th scope="row">{label}</th>
-                  {series.map((s) => (
-                    <td key={s.name}>{s.values[i].toFixed(1)}</td>
+              {table.map((row) => (
+                <tr key={row.label}>
+                  <th scope="row">{row.label}</th>
+                  {series.map((s, i) => (
+                    <td key={s.name}>{row.values[i].toFixed(1)}</td>
                   ))}
                 </tr>
               ))}

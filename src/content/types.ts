@@ -66,31 +66,3 @@ export interface RelatedLink {
   headline: string;
   href: string;
 }
-
-export interface Instrument {
-  id: string;
-  name: string;
-  /** Formatted last value, e.g. "6,842.31" or "4.18%". */
-  value: string;
-  changePct: number;
-  /** Printed instead of the percentage where the convention differs, e.g. "−3 bp" for a yield. */
-  changeText?: string;
-  /** Intraday series, oldest first, for the sparkline. */
-  series: readonly number[];
-}
-
-export interface ChartSeries {
-  name: string;
-  values: readonly number[];
-}
-
-export interface MarketsChart {
-  title: string;
-  /** The takeaway, stated as a headline. */
-  headline: string;
-  note: string;
-  labels: readonly string[];
-  series: readonly ChartSeries[];
-  /** Name of the series the chart draws attention to. */
-  highlight: string;
-}

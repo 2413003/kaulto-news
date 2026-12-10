@@ -143,16 +143,16 @@
 
 .xAxis {
   grid-area: 2 / 2;
-  display: flex;
-  justify-content: space-between;
+  position: relative;
+  block-size: 16px;
 }
 
-/* Zero-width boxes, so each label is centred on its own data position. */
+/* Each name starts at the first point it covers: "Mar" sits under March, not astride its first day. */
 .xTick {
-  display: flex;
-  flex: 0 0 0;
-  min-inline-size: 0;
-  justify-content: center;
+  position: absolute;
+  top: 0;
+  padding-inline-start: 5px;
+  border-inline-start: 1px solid var(--rule);
   white-space: nowrap;
 }
 

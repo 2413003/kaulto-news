@@ -1,10 +1,9 @@
 import { cacheLife } from "next/cache";
-import { marketsAsOf, marketsChart, stripInstruments, tableInstruments } from "./markets";
 import { stories } from "./stories";
 import type { RelatedLink } from "./types";
 
 const EDITION_ZONE = "Europe/London";
-/** Sample times, kept together so the page's clock readings agree (prices 16:30, edition 17:00). */
+/** A sample time: when this sample edition was last updated. */
 const EDITION_UPDATED = "17:00 GMT";
 
 /** More on the lead's subject. Text only: the lead's photograph speaks for all three. */
@@ -50,12 +49,8 @@ export async function getEdition() {
       row: [stories.grid, stories.lithium, stories.glacier, stories.wind],
     },
     markets: {
-      strip: stripInstruments,
-      table: tableInstruments,
-      chart: marketsChart,
-      /** The stories behind the day's moves. */
+      /** The stories behind the day's moves. The figures beside them come from src/lib/markets, not from here. */
       stories: [stories.tokyo, stories.gold],
-      asOf: marketsAsOf,
     },
     opinion: [stories.opStaircase, stories.opLighthouse, stories.opLibrary, stories.opClockwork],
     companies: {

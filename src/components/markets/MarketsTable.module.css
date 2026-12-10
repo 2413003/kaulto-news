@@ -55,6 +55,17 @@
   color: var(--down);
 }
 
+/* In place of the whole table when no vendor answered. */
+.unavailable {
+  padding-block: 12px;
+  border-block: 1px solid var(--rule);
+}
+
+/* An instrument with no price: a dash, set back, so it does not read as a figure. */
+.none {
+  color: var(--ink-3);
+}
+
 .trend {
   inline-size: 68px;
 }
@@ -68,6 +79,14 @@
   margin-block-start: 12px;
   padding-block-start: 12px;
   border-block-start: 1px solid var(--rule);
+}
+
+/* The vendor's credit: small print, so the link is marked by its underline alone. */
+.note a {
+  text-decoration: underline;
+  text-decoration-color: var(--ink-3);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 /* Phones: name, last and the percentage. The move in points and the trend need more room. */

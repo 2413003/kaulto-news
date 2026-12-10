@@ -27,18 +27,32 @@
 }
 
 /* The stories behind the moves: ruled rows on phones and tablets. */
-.stories {
+.stories,
+.beside {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-inline-size: 0;
+}
+
+.stories {
   margin-block-start: 24px;
   padding-block-start: 20px;
   border-block-start: 1px solid var(--rule);
 }
 
-.stories li + li {
+.stories li + li,
+.beside li + li {
   margin-block-start: 16px;
   padding-block-start: 16px;
   border-block-start: 1px solid var(--rule);
+}
+
+/* No figures above them (no data vendor is connected): the stories follow the section's title directly. */
+.alone {
+  margin-block-start: 0;
+  padding-block-start: 0;
+  border-block-start: 0;
 }
 
 /* Desktop: chart on seven columns, table on five, a vertical hairline between; the two stories side by side. */
@@ -51,6 +65,11 @@
   /* Beside the table the chart keeps its wide shape, even where its column is under the chart's own narrow threshold. */
   .chart {
     --chart-ratio-narrow: 2.1 / 1;
+    grid-column: span 7;
+  }
+
+  /* With no chart to draw, the stories stand in its place beside the table. */
+  .beside {
     grid-column: span 7;
   }
 
@@ -72,6 +91,11 @@
     column-gap: var(--gutter);
     margin-block-start: 28px;
     padding-block-start: 24px;
+  }
+
+  .alone {
+    margin-block-start: 0;
+    padding-block-start: 0;
   }
 
   .stories li {

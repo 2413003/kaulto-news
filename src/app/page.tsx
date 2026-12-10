@@ -5,8 +5,10 @@ import { Opinion } from "@/components/home/Opinion";
 import { SectionBlock } from "@/components/home/SectionBlock";
 import { SignOff } from "@/components/home/SignOff";
 import { TopStories } from "@/components/home/TopStories";
+import { MarketsLive } from "@/components/markets/MarketsLive";
 import { MarketsStrip } from "@/components/markets/MarketsStrip";
 import { getEdition } from "@/content/edition";
+import { getMarketsHistory, getMarketsView } from "@/lib/markets";
 import styles from "./page.module.css";
 
 /**
@@ -18,17 +20,21 @@ import styles from "./page.module.css";
  * The three section blocks deliberately take three forms (feature left,
  * feature right, a row of cards) and the two bands (paper, ink) are never
  * adjacent, so the scroll does not repeat one shape.
+ *
+ * The stories are laid out by hand; the market figures are not written here at
+ * all. They come from the data vendors named in MARKET_DATA_PROVIDERS, cached
+ * and shared, and the page is prerendered again as they change.
  */
 export default async function Home() {
-  const edition = await getEdition();
+  const [edition, markets, history] = await Promise.all([getEdition(), getMarketsView(), getMarketsHistory()]);
 
   return (
-    <>
-      <MarketsStrip instruments={edition.markets.strip} />
+    <MarketsLive view={markets}>
+      <MarketsStrip />
       <main id="main" className={styles.main}>
         <h1 className="sr-only">Kaulto: today’s front page</h1>
         <TopStories top={edition.top} />
-        <Markets markets={edition.markets} />
+        <Markets status={markets.status} history={history} stories={edition.markets.stories} />
         <Opinion stories={edition.opinion} />
         <SectionBlock
           id="companies"
@@ -50,6 +56,6 @@ export default async function Home() {
         <Lists latest={edition.latest} mostRead={edition.mostRead} />
         <SignOff storyCount={edition.storyCount} updated={edition.updated} />
       </main>
-    </>
+    </MarketsLive>
   );
 }

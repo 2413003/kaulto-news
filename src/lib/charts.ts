@@ -70,15 +70,3 @@ export function spreadLabels(
   for (const { p, i } of order) result[i] = Math.max(min, p);
   return result;
 }
-
-/** "+0.42%" / "−0.18%" with a real minus sign, for market moves. */
-export function formatSigned(value: number, digits = 2, suffix = "%"): string {
-  const sign = value > 0 ? "+" : value < 0 ? "−" : "";
-  return `${sign}${Math.abs(value).toFixed(digits)}${suffix}`;
-}
-
-export type Direction = "up" | "down" | "flat";
-
-export function direction(value: number): Direction {
-  return value > 0 ? "up" : value < 0 ? "down" : "flat";
-}

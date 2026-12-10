@@ -33,8 +33,8 @@ export function Footer() {
 
         <div className={styles.legal}>
           <p>
-            © 2026 Kaulto. Market data is delayed by at least 15 minutes. Stories, bylines and figures on
-            this page are sample content.
+            © 2026 Kaulto. Market prices come from the data providers credited beside them and may be delayed.
+            Stories and bylines on this page are sample content.
           </p>
           <div className={styles.legalLinks}>
             <Link href="/credits">Photo credits</Link>
