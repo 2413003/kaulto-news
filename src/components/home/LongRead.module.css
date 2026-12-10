@@ -1,0 +1,107 @@
+/*
+ * The band's colour is chosen in the page's palette (ink on a light page,
+ * black between hairlines on a dark one). Its content then switches to the
+ * dark palette, whatever the page theme.
+ */
+.band {
+  border-block: 1px solid var(--rule);
+  background: var(--ground-band);
+}
+
+.article {
+  color-scheme: dark;
+  color: var(--ink);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 20px;
+  padding-block: 0 var(--band-pad);
+}
+
+/* Phones and tablets: the picture runs edge to edge on top. */
+.media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  margin-inline: calc(-1 * var(--margin));
+  overflow: hidden;
+}
+
+.text {
+  display: grid;
+  row-gap: 10px;
+  align-content: start;
+}
+
+.dek {
+  max-inline-size: 36em;
+}
+
+.link {
+  outline: none;
+  text-decoration: underline transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+  transition: text-decoration-color var(--fast) linear;
+}
+
+/* Picture and words are one target. */
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.article:has(.link:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -6px;
+}
+
+@media (hover: hover) {
+  .article:hover .link {
+    text-decoration-color: currentColor;
+  }
+}
+
+@media (width >= 48em) {
+  .media {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Desktop: picture on eight columns, words on four. */
+@media (width >= 64em) {
+  .article {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    padding-block: var(--band-pad);
+  }
+
+  .media {
+    grid-column: span 8;
+    margin-inline: 0;
+  }
+
+  .text {
+    grid-column: span 4;
+    row-gap: 12px;
+    align-content: center;
+  }
+
+  .article:has(.link:focus-visible) {
+    outline-offset: 8px;
+  }
+}
+
+@media (width >= 75em) {
+  .headline {
+    font-size: 1.875rem;
+    line-height: 1.134;
+    letter-spacing: -0.022em;
+  }
+}
+
+@media (forced-colors: active) {
+  .media {
+    forced-color-adjust: none;
+  }
+}

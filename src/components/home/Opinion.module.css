@@ -1,0 +1,130 @@
+.band {
+  padding-block: var(--band-pad);
+  background: var(--ground-soft);
+  --surface: var(--ground-soft);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Phones: ruled rows. */
+.list li + li {
+  margin-block-start: 16px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--rule);
+}
+
+/* Name and headline on the left, the picture on the right. The picture is first in the markup, so it is placed. */
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px;
+  column-gap: 16px;
+  align-items: start;
+}
+
+.media {
+  position: relative;
+  grid-area: 1 / 2;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.text {
+  grid-area: 1 / 1;
+  display: grid;
+  row-gap: 6px;
+  min-inline-size: 0;
+}
+
+.name {
+  color: var(--accent);
+  font-size: 0.8125rem;
+}
+
+.link {
+  outline: none;
+  text-decoration: underline transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+  transition: text-decoration-color var(--fast) linear;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.item:has(.link:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+@media (hover: hover) {
+  .item:hover .link {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Tablets: two by two, vertical hairlines in the gutters. */
+@media (width >= 48em) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px var(--gutter);
+  }
+
+  .list li {
+    position: relative;
+  }
+
+  .list li + li {
+    margin-block-start: 0;
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+
+  .list li:nth-child(even)::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--gutter) / -2);
+    border-inline-start: 1px solid var(--rule);
+  }
+
+  .item {
+    grid-template-columns: minmax(0, 1fr) 72px;
+  }
+}
+
+/* Wide screens: four ruled columns. Below that a column is too narrow for a headline beside its picture. */
+@media (width >= 75em) {
+  .list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .list li + li::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--gutter) / -2);
+    border-inline-start: 1px solid var(--rule);
+  }
+}
+
+/* Four narrow columns here: the headline steps down so it keeps a readable line. */
+@media (75em <= width < 85em) {
+  .headline {
+    font-size: 1rem;
+    line-height: 1.3125;
+    letter-spacing: -0.01em;
+  }
+}
+
+@media (forced-colors: active) {
+  .media {
+    forced-color-adjust: none;
+  }
+}

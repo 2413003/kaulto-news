@@ -1,0 +1,159 @@
+.lead {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-inline-size: 0;
+}
+
+/* Phones: the picture runs edge to edge. */
+.media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin-inline: calc(-1 * var(--margin));
+  overflow: hidden;
+}
+
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--photo-veil);
+  pointer-events: none;
+}
+
+.text {
+  display: grid;
+  row-gap: 8px;
+  padding-block-start: 14px;
+}
+
+.label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 6px;
+}
+
+.dek {
+  margin-block-start: 2px;
+  max-inline-size: 40em;
+}
+
+.link {
+  outline: none;
+  text-decoration: underline transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+  transition: text-decoration-color var(--fast) linear;
+}
+
+/* The picture and the words are one target; the related links sit above it. */
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.lead:has(.link:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+/* Related headlines: ruled rows on phones, side by side from tablets up. */
+.related {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  margin-block-start: 14px;
+  border-block-start: 1px solid var(--rule);
+}
+
+.related li + li {
+  border-block-start: 1px solid var(--rule);
+}
+
+.related a {
+  position: relative;
+  display: block;
+  padding-block: 12px;
+  padding-inline-start: 14px;
+  font-size: 0.875rem;
+  line-height: 1.43;
+  font-weight: 600;
+}
+
+/* A square bullet, drawn: the same ink as the headline. */
+.related a::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(12px + 0.715em - 3px);
+  inset-inline-start: 0;
+  inline-size: 6px;
+  block-size: 6px;
+  background: currentColor;
+}
+
+@media (hover: hover) {
+  .lead:hover .link {
+    text-decoration-color: currentColor;
+  }
+
+  /* Over a related link, that link is the one that answers. */
+  .lead:has(.related a:hover) .link {
+    text-decoration-color: transparent;
+  }
+
+  .related a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+}
+
+@media (width >= 48em) {
+  .media {
+    margin-inline: 0;
+  }
+
+  .dek {
+    font-size: 1.0625rem;
+    line-height: 1.53;
+  }
+
+  .related {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    margin-block-start: 12px;
+  }
+
+  .related li + li {
+    border-block-start: 0;
+  }
+
+  .related a {
+    padding-block: 10px 0;
+  }
+
+  .related a::before {
+    inset-block-start: calc(10px + 0.715em - 3px);
+  }
+}
+
+/*
+ * Desktop: the picture is 16:9 unless the window is short, when it gives up
+ * height so the headline and standfirst stay on the first screen. 426px is
+ * what sits around it there: the masthead (143px) and the words beneath.
+ */
+@media (width >= 64em) {
+  /* A set width, so a clamped height crops the picture, not narrows it. */
+  .media {
+    inline-size: 100%;
+    max-block-size: max(320px, calc(100svb - 426px));
+  }
+
+  .headline {
+    max-inline-size: 20em;
+  }
+}

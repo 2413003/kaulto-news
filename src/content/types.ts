@@ -29,8 +29,6 @@ export interface PhotoCredit {
 export interface Photo {
   id: string;
   image: StaticImageData;
-  /** A 4:5 crop around the focal point, served to phones where the slot is portrait. */
-  portrait?: StaticImageData;
   /** Describes the picture itself. Cards whose headline already names the subject render alt="". */
   alt: string;
   /** Focal point as percentages from the left and top; every crop is anchored here. */
@@ -52,11 +50,21 @@ export interface Story {
   /** One short topic label shown above the headline. */
   kicker: string;
   headline: string;
-  /** One sentence. Only the lead, the long read and feature cards show it. */
+  /** The standfirst: one sentence. Only the lead, the long read and feature cards show it. */
   dek: string;
   kind: StoryKind;
+  /** Reading time, in minutes. */
+  minutes?: number;
+  /** When it was published, London time ("16:48"). Only the Latest list prints it. */
+  time?: string;
   author?: Author;
   photo: Photo;
+}
+
+/** A text-only link printed under the lead: more on the same subject. */
+export interface RelatedLink {
+  headline: string;
+  href: string;
 }
 
 export interface Instrument {

@@ -5,31 +5,29 @@ interface SectionHeaderProps {
   /** The id the section points its aria-labelledby at. */
   id: string;
   title: string;
-  /** Where "All ..." goes. Omit for modules that are not a section front. */
+  /** Where the title leads. Omit for modules that are not a section front. */
   href?: string;
-  linkLabel?: string;
-  /** A quiet line beside the label, e.g. when the data was last updated. */
+  /** A quiet line at the far end, e.g. when the data was last updated. */
   note?: string;
 }
 
-/** A hairline, a small uppercase label and one way onward. Every labelled module starts with it. */
-export function SectionHeader({ id, title, href, linkLabel, note }: SectionHeaderProps) {
+/** A solid ink rule and a bold title that is itself the way into the section. Every titled module opens with it. */
+export function SectionHeader({ id, title, href, note }: SectionHeaderProps) {
   return (
     <div className={styles.header}>
-      <div className={styles.title}>
-        <h2 id={id} className="t-label">
-          {title}
-        </h2>
-        {note ? <p className={styles.note}>{note}</p> : null}
-      </div>
-      {href ? (
-        <Link href={href} prefetch={false} className={styles.more}>
-          {linkLabel ?? `All ${title}`}
-          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-            <path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" />
-          </svg>
-        </Link>
-      ) : null}
+      <h2 id={id} className="t-title">
+        {href ? (
+          <Link href={href} prefetch={false} className={styles.link}>
+            {title}
+            <svg viewBox="0 0 10 16" width="8" height="13" aria-hidden="true">
+              <path d="M2 2l6 6-6 6" />
+            </svg>
+          </Link>
+        ) : (
+          title
+        )}
+      </h2>
+      {note ? <p className={`t-meta ${styles.note}`}>{note}</p> : null}
     </div>
   );
 }

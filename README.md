@@ -2,10 +2,11 @@
 
 The homepage for Kaulto, a financial news, analysis and insight site.
 
-It is built as a finite, image-led daily edition: one lead, 22 stories, every story a picture,
-and an explicit end. The structure borrows from the best financial front pages (an editor-ranked
-hierarchy, a serif voice with sans-serif furniture, a markets strip, semantic colour for market
-moves); the look is Kaulto's own.
+It is a newspaper front page in the manner of the best financial sites: a centred nameplate over
+a ruled row of sections, a one-line markets ribbon, a lead picture with its headline beneath, a
+ruled rail of the day's other stories, then sections that each open with an ink rule. It is set
+in one typeface, Sora, on a faint warm paper. The page is finite (32 stories, every one with a
+picture) and nothing on it moves unless the reader moves it.
 
 ## Run it
 
@@ -26,47 +27,57 @@ In page order:
 
 | Module | What it is | Where |
 | --- | --- | --- |
-| Header | One constant-height sticky bar: menu, wordmark, six sections, search, theme, subscribe | `src/components/site/Header.tsx` |
-| Markets strip | Five instruments as small pictures (value, move, trend); on wide screens, the date and story count | `src/components/markets/MarketsStrip.tsx` |
-| Front | The lead with two stories beside it, then three more | `src/components/home/Front.tsx` |
-| Companies, Economy | A wide feature and two tall cards at one picture height; the second module is mirrored | `src/components/home/SectionModule.tsx` |
-| Markets today | Chart of the day and two figures, each above the story that explains it, on an ink band | `src/components/home/MarketsBand.tsx` |
-| The Dossier | The daily long read, edge to edge, mid-page | `src/components/home/Dossier.tsx` |
-| Technology | Three stories of equal weight | `src/components/home/Trio.tsx` |
-| Opinion | Four columnists on a soft band: black-and-white pictures, italic headlines | `src/components/home/OpinionBand.tsx` |
-| End of edition | "You're up to date.", a way back to the top and the newsletter sign-up | `src/components/home/EndOfEdition.tsx` |
-| Footer | Sections, company links, the legal line | `src/components/site/Footer.tsx` |
+| Masthead | Menu and search, the nameplate, sign in and subscribe; beneath it the section row with the date | `src/components/site/Header.tsx` |
+| Markets ribbon | Six instruments on one line: name, last price, the day's move | `src/components/markets/MarketsStrip.tsx` |
+| Top stories | The lead (picture, headline, standfirst, two related links) beside a ruled rail of four, then a row of four picture cards | `src/components/home/TopStories.tsx`, `Lead.tsx`, `CardRow.tsx` |
+| Markets | Chart of the day beside the markets table, then two stories | `src/components/home/Markets.tsx`, `src/components/markets/MarketsTable.tsx` |
+| Opinion | Four columnists on a deeper paper band, each with a black-and-white picture | `src/components/home/Opinion.tsx` |
+| Companies, Economy | A picture feature beside a ruled list of three; Economy is mirrored | `src/components/home/SectionBlock.tsx` |
+| The Dossier | The daily long read on an ink band: picture on the left, words on the right | `src/components/home/LongRead.tsx` |
+| Technology | Three picture cards | `src/components/home/SectionBlock.tsx` |
+| Latest, Most read | Two ruled lists side by side: one led by clock times, one by numerals | `src/components/home/Lists.tsx` |
+| Sign-off | The newsletter form, then a line that says the page has ended | `src/components/home/SignOff.tsx` |
+| Footer | The nameplate, four columns of links, the legal line and the theme switch, on an ink band | `src/components/site/Footer.tsx` |
 
-Every story on the page is the same card (`src/components/story/StoryCard.tsx`): picture, one
-kicker, headline. The headline link is stretched over the card, so each story is one tab stop
-and the picture is as clickable as the words.
+Outside the lead, every story is the same card (`src/components/story/StoryCard.tsx`) in one of
+five forms: a feature, the rail's picture story, a picture card, a row with a thumbnail, and a
+compact row. Each has a label line (the kicker and, where it helps, the time), a headline and a
+picture. The headline link is stretched over the card, so a story is one tab stop and the
+picture is as clickable as the words.
+
+### The masthead
+
+On phones and tablets the nameplate bar stays at the top of the window. On desktop it scrolls
+away and the section row sticks instead; while it is stuck it gains a small nameplate, the menu
+button and Subscribe (`src/components/site/StickyBar.tsx` watches for that with an
+IntersectionObserver, not a scroll listener).
 
 ### The first screen
 
-From 1024px up, the header, the markets strip and the first row of the front make exactly one
-screen: the row is sized to the window (within a floor and a ceiling), and the pictures are the
-part that flexes, so the fold never cuts a card.
-
-The lead's headline is set on its photograph from tablets up. Two things switch that off and
-put the words beneath the picture instead: `leadOnPicture: false` in `src/content/edition.ts`
-(for a photograph that is bright or busy in its lower third), or a headline longer than 60
-characters. On phones the words are always beneath.
+On desktop the masthead, the ribbon, the lead picture, its headline and its standfirst fit one
+screen. The lead picture is 16:9 unless the window is short, when it gives up height (never
+width) so the words stay above the fold.
 
 ### Phones
 
-The lead is a full-bleed 4:5 picture. Secondary stories pair up as 4:5 picture tiles, so two
-pictures share each screen; each module's main story keeps the full width. If the window is
-under 20em wide (a phone with much larger text, or zoomed in), the tiles stack in one column.
+One column. The lead picture runs edge to edge; after it each group opens with one full-width
+picture story and continues as ruled rows with a thumbnail on the right. The ribbon scrolls
+sideways. If the window is under 20em wide (a phone with much larger text), the markets table
+and the two lists stack so nothing runs off the screen.
 
 ### Design tokens
 
 Colour, spacing, type scale and motion live in `src/app/globals.css`. Each colour is a
-`light-dark()` pair, so the dark theme, the ink Markets band and the footer all come from the
-same tokens: a subtree switches palette by setting `color-scheme`. The interface uses ink, two
-greys and one accent (indigo); photographs, charts and market moves supply every other colour.
+`light-dark()` pair, so the dark theme, the long-read band and the footer all come from the same
+tokens: a subtree switches palette by setting `color-scheme`. The interface is ink on paper with
+hairline rules. There is one accent, indigo, and it has three jobs only: columnists' names, the
+highlighted series in the chart, and the focus ring. Green and red are reserved for market
+moves. Photographs supply every other colour.
 
-The type roles (`.t-xl` to `.t-meta`) step at two breakpoints. Headlines are Newsreader,
-everything else is Public Sans; both are self-hosted from `src/fonts`.
+The type roles (`.t-xl` to `.t-meta`) are all Sora, self-hosted from `src/fonts`. Hierarchy is
+size first, then colour, then weight: 700 for headlines from 20px up, 600 below that, 400 for
+standfirsts, 800 for the nameplate alone. Everything is sentence case; Sora has no italic, so
+there is none. Figures in the ribbon, the table and the lists are tabular.
 
 Breakpoints are in em (48, 64, 75, 85 and 105em: 768, 1024, 1200, 1360 and 1680px at the
 default text size), so a reader who sets larger text gets the layout that suits it. The grid has
@@ -77,53 +88,48 @@ default text size), so a reader who sets larger text gets the layout that suits 
 Photographs are imported statically from `src/content/photos` and described in
 `src/content/photos.ts` (alt text, focal point, average colour, credit). `next/image` serves
 them as AVIF or WebP at the size each layout slot needs; the slots, and the `sizes` hints
-derived from the grid, are in `src/components/story/sizes.ts`.
+derived from the grid, are in `src/components/story/sizes.ts`. Pictures are square-cornered,
+cropped around their focal point, and never carry text. The Opinion pictures are square and
+were converted to black and white in the files themselves, not with a filter.
 
-Most photographs have two masters: the full frame and a 4:5 crop around the focal point
-(`*.portrait.jpg`). Wherever a slot is square or taller (phone tiles, the tall cards beside a
-feature), the 4:5 crop is served, so no screen downloads a wide photograph to show a slice of
-it. The Opinion pictures are square and were converted to black and white in the files
-themselves, not with a filter.
-
-### Charts
+### Charts and market figures
 
 `src/components/charts` holds a small server-rendered line chart and a sparkline. The chart has
 a read-out that follows the pointer, a tap or the arrow keys (to assistive technology it is a
 slider over the months), and a data table. Both draw with the theme tokens, so they recolour in
-the dark theme and inside the ink band. Market moves are always triple-coded: a triangle, a sign
-and a colour.
+the dark theme. A market move is always coded three ways: a triangle, a sign and a colour
+(`src/components/markets/Change.tsx`). The markets table is a real table.
 
 ## Replacing the sample content
 
 Everything a reader sees comes from `src/content`:
 
-- `stories.ts`: the story pool (headline, standfirst, kicker, section, photograph).
-- `edition.ts`: which story runs where, and the edition's date and times. `getEdition()` is the
-  one function the page calls; it is cached for an hour (`'use cache'`), which keeps the
-  homepage a static prerender. Point it at a CMS or feed and the components need no changes.
-- `markets.ts`: instruments and the chart of the day.
+- `stories.ts`: the story pool (headline, standfirst, kicker, time, section, photograph).
+- `edition.ts`: which story runs where, and the page's date and times. `getEdition()` is the one
+  function the page calls; it is cached for an hour (`'use cache'`), which keeps the homepage a
+  static prerender. Point it at a CMS or feed and the components need no changes.
+- `markets.ts`: instruments, the ribbon and table line-ups, and the chart of the day.
 - `site.ts`: name, navigation and footer links.
 
-All stories, bylines and market figures in this repository are sample content, and "The
-Dossier" is a working title for the long-read franchise. Only the homepage and the photo
-credits page exist so far; other links lead to a not-found page that says so. The newsletter
-form posts to `src/app/newsletters/sign-up/route.ts`, which stores nothing and sends the reader
-to a page saying that sign-up is not open yet: connect it to a mailing list there.
+All stories, bylines, times and market figures in this repository are sample content, and "The
+Dossier" is a working title for the long-read franchise. Only the homepage and the photo credits
+page exist so far; other links lead to a not-found page that says so. The newsletter form posts
+to `src/app/newsletters/sign-up/route.ts`, which stores nothing and sends the reader to a page
+saying that sign-up is not open yet: connect it to a mailing list there.
 
 ## Accessibility and performance
 
 - WCAG 2.2 AA is the target: a skip link, landmarks and a heading per module, one tab stop per
-  story, visible focus on every surface, 44px targets, and text that reflows at 320px, at 400%
-  zoom and at twice the default text size. Where a module is mirrored, the tab order follows
-  the pictures. The menu is a native `<dialog>`.
+  story, visible focus everywhere, touch targets 44px tall on phones, and text that reflows at
+  320px, at 400% zoom and at twice the default text size. Where a block is mirrored, the tab
+  order follows what is on screen. The menu is a native `<dialog>`.
 - Nothing on the page moves unless the reader moves it: no tickers, carousels or autoplay.
   `prefers-reduced-motion` removes the little motion there is.
-- Client JavaScript is limited to four small islands: the theme toggle, the menu, the chart's
-  read-out and the scroll-into-view helper for the markets strip on phones.
+- Client JavaScript is limited to five small islands: the theme switch, the menu, the sticky
+  section row, the chart's read-out and the scroll-into-view helper for the ribbon on phones.
 
 ## Credits
 
-Photographs are from Wikimedia Commons, used under the Creative Commons and public-domain
-terms listed, with the changes made to each, in [CREDITS.md](CREDITS.md) and on the site's
-`/credits` page. Fonts are Newsreader and Public Sans, both under the SIL Open Font License
-(`src/fonts/LICENSE.txt`).
+Photographs are from Wikimedia Commons, used under the Creative Commons and public-domain terms
+listed, with the changes made to each, in [CREDITS.md](CREDITS.md) and on the site's `/credits`
+page. The typeface is Sora, under the SIL Open Font License (`src/fonts/LICENSE.txt`).

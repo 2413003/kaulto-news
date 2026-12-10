@@ -45,7 +45,6 @@
   position: relative;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  border-radius: var(--radius-image);
 }
 
 .thumb img {

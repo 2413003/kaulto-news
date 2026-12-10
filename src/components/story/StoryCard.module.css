@@ -1,12 +1,14 @@
 /*
- * One anatomy for every story: picture, kicker, headline, on the page ground.
- * No borders, backgrounds or shadows; the picture is the card.
+ * One anatomy for every story: a label, a headline, a picture. Stories are
+ * printed straight onto the page and separated by rules, which belong to the
+ * lists that hold them: no boxes, shadows or rounded corners here.
  */
 .card {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
-  gap: 12px;
+  row-gap: 12px;
   min-inline-size: 0;
 }
 
@@ -14,44 +16,37 @@
   position: relative;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  border-radius: var(--radius-image);
 }
 
-/*
- * In the dark palette a hairline keeps dark photographs from dissolving into the
- * page, and a thin veil keeps bright ones from glaring out of it.
- */
+/* A thin veil keeps bright photographs from glaring out of the dark palette. */
 .media::after {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: inherit;
   background: var(--photo-veil);
-  box-shadow: inset 0 0 0 1px var(--photo-edge);
   pointer-events: none;
-}
-
-.media img {
-  object-fit: cover;
-  transition: scale var(--slow) var(--ease);
 }
 
 .text {
   display: grid;
-  gap: 6px;
   align-content: start;
+  row-gap: 6px;
+  min-inline-size: 0;
 }
 
-/* Headlines are never cut: their length is an editing rule (70 characters), not a clamp. */
-.headline {
-  overflow-wrap: break-word;
+/* The label line: the subject and, in lists, the time. */
+.label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 6px;
 }
 
 .link {
   outline: none;
   text-decoration: underline transparent;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.14em;
+  text-underline-offset: 0.16em;
   transition: text-decoration-color var(--fast) linear;
 }
 
@@ -65,22 +60,12 @@
 
 .card:has(.link:focus-visible) {
   outline: 2px solid var(--accent);
-  outline-offset: 6px;
-  border-radius: var(--radius-image);
-}
-
-.dek {
-  color: var(--ink);
-  margin-block-start: 2px;
+  outline-offset: 5px;
 }
 
 @media (hover: hover) {
   .card:hover .link {
     text-decoration-color: currentColor;
-  }
-
-  .card:hover .media img {
-    scale: 1.03;
   }
 }
 
@@ -88,276 +73,122 @@
   opacity: 0.85;
 }
 
-/* Lead: the one story that is largest. Full-bleed on phones. */
+/* Feature and top: the two sizes of picture story. */
 
-.card[data-variant="lead"] {
-  gap: 16px;
+.card[data-variant="feature"] .media,
+.card[data-variant="top"] .media {
+  aspect-ratio: 16 / 9;
 }
 
-.card[data-variant="lead"] .media {
-  aspect-ratio: 4 / 5;
-  max-block-size: 56svb;
-  margin-inline: calc(-1 * var(--margin));
-  inline-size: calc(100% + 2 * var(--margin));
-  border-radius: 0;
-}
-
-.card[data-variant="lead"] .text {
-  gap: 8px;
-}
-
-.card[data-variant="lead"] .dek {
-  max-inline-size: 60ch;
+.card[data-variant="feature"] {
+  row-gap: 14px;
 }
 
 .card[data-variant="feature"] .text {
-  gap: 8px;
+  row-gap: 8px;
 }
 
-/* A common measure, so equal cards in a row wrap alike instead of one headline running long. */
-.card[data-variant="standard"] .headline {
-  max-inline-size: 13.5em;
+.dek {
+  max-inline-size: 38em;
 }
 
-/* Tall pictures: 4:5 here, square on tablets, the height of their row on desktop. */
-
-.card[data-tall] .media {
-  aspect-ratio: 4 / 5;
+/*
+ * Rows: the headline on the left, the thumbnail on the right. The picture
+ * comes first in the markup (it does in every variant), so it is placed.
+ */
+.card[data-variant="row"],
+.card[data-variant="compact"] {
+  grid-template-columns: minmax(0, 1fr) var(--thumb, 80px);
+  column-gap: 16px;
 }
 
-/* Opinion: the voice changes, so the type does. */
-
-.card[data-variant="opinion"] .media {
+.card[data-variant="row"] .media,
+.card[data-variant="compact"] .media {
+  grid-area: 1 / 2;
   aspect-ratio: 1;
 }
 
-.card[data-variant="opinion"] .headline {
-  font-family: var(--font-serif-italic), var(--font-serif), Georgia, serif;
-  font-style: italic;
-  font-weight: 500;
+.card[data-variant="row"] .text,
+.card[data-variant="compact"] .text {
+  grid-area: 1 / 1;
+  row-gap: 4px;
 }
 
-/*
- * Phone tile: half the width, a tall picture, a smaller headline. Secondary
- * stories pair up side by side, so a phone screen is mostly photographs.
- */
-
+/* Phones: a card in a row of four folds into the same ruled row, unless it is kept as the picture. */
 @media (width < 48em) {
-  .card[data-phone-tile] {
-    gap: 10px;
+  .card[data-variant="card"]:not([data-phone-card]) {
+    grid-template-columns: minmax(0, 1fr) var(--thumb, 80px);
+    column-gap: 16px;
   }
 
-  .card[data-phone-tile] .media {
-    aspect-ratio: 4 / 5;
-  }
-
-  /* Opinion pictures were chosen as squares. */
-  .card[data-phone-tile][data-variant="opinion"] .media {
+  .card[data-variant="card"]:not([data-phone-card]) .media {
+    grid-area: 1 / 2;
     aspect-ratio: 1;
   }
 
-  .card[data-phone-tile] .headline {
-    font-size: 1.0625rem;
-    line-height: 1.29;
-    letter-spacing: 0;
+  .card[data-variant="card"]:not([data-phone-card]) .text {
+    grid-area: 1 / 1;
+    row-gap: 4px;
   }
-}
 
-/* Under 20em the tiles stack (see --tile-cols); full-width pictures go square. */
-@media (width < 20em) {
-  .card[data-phone-tile] .media {
-    aspect-ratio: 1;
+  .card[data-phone-card] .media {
+    aspect-ratio: 16 / 9;
   }
-}
 
-@media (48em <= width < 64em) {
-  .card[data-tall] .media {
-    aspect-ratio: 1;
-  }
-}
-
-/* Four Opinion cards share one row from tablets up, so their headlines step down a size. */
-@media (48em <= width < 75em) {
-  .card[data-variant="opinion"] .headline {
-    font-size: 1.125rem;
-    line-height: 1.3;
+  /* The kept picture reads as the head of its list: one size up. */
+  .card[data-phone-card] .headline {
+    font-size: 1.25rem;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.018em;
   }
 }
 
 @media (width >= 48em) {
-  .card[data-variant="lead"] .media {
-    aspect-ratio: 16 / 9;
-    max-block-size: none;
-    margin-inline: 0;
-    inline-size: 100%;
-    border-radius: var(--radius-image);
-  }
-
-  /* A short, wide window never gets a feature picture taller than the screen. */
-  .card[data-variant="feature"] .media {
-    max-block-size: max(56svb, 300px);
-    inline-size: 100%;
-  }
-}
-
-@media (width >= 64em) {
-  /* The picture takes whatever height the words leave, so the card ends level with its row. */
-  .card[data-rows="fill"] {
-    grid-template-rows: minmax(0, 1fr) auto;
-    align-content: stretch;
-  }
-
-  .card[data-rows="fill"][data-variant] .media {
-    aspect-ratio: auto;
-    min-block-size: var(--fill-min, 320px);
-    max-block-size: none;
-  }
-
-  /*
-   * Picture and words sit on the parent grid's two rows. The widest card's
-   * picture sets the first row; tall pictures have no ratio of their own and
-   * stretch to it.
-   */
-  .card[data-rows="shared"] {
-    grid-row: span 2;
-    grid-template-rows: subgrid;
-  }
-
-  .card[data-rows="shared"][data-tall] .media {
-    aspect-ratio: 5 / 7;
-  }
-
-  @supports (grid-template-rows: subgrid) {
-    .card[data-rows="shared"][data-tall] .media {
-      aspect-ratio: auto;
-    }
-  }
-}
-
-/* Short laptop windows: the cards beside the lead give their height to the picture. */
-@media (width >= 64em) and (height < 50em) {
-  .card[data-rows="fill"][data-variant="standard"] .headline {
-    font-size: 1.125rem;
-    line-height: 1.22;
-  }
-}
-
-@media (width >= 75em) {
-  .card[data-variant="lead"] {
-    gap: 20px;
-  }
-
-  .card[data-variant="lead"] .text {
-    gap: 10px;
+  .card[data-variant="row"],
+  .card[data-variant="compact"] {
+    --thumb: 88px;
   }
 }
 
 /*
- * Overlay (tablets up): the picture is the whole card and the words sit on it.
- * For the lead only; a picture needs to be large for this to cost it nothing,
- * and on a phone black type on the page is easier to read than white on a
- * photograph, so phones keep the words beneath.
- *
- * The scrim belongs to the text block, so every line has at least 60% black
- * behind it however the headline wraps, and the rest of the picture stays
- * clear. The picture has a minimum height rather than a ratio, so if the words
- * ever need more room (enlarged text) the picture grows with them.
+ * Desktop: a section's rows get a larger thumbnail, 3:2 at least. Where the
+ * list stretches its rows (to end level with the feature beside it) the
+ * picture grows with its row instead of leaving a gap beneath it.
  */
-@media (width >= 48em) {
-  .card[data-overlay] {
-    --fade: 128px;
-    /* 4:3 of the content width, unless the window is short. */
-    --picture-min: min(calc((100vw - 2 * var(--margin)) * 0.75), 68svb);
-    gap: 0;
-    grid-template-rows: minmax(0, 1fr);
-  }
-
-  .card[data-overlay] .media,
-  .card[data-overlay] .text {
-    grid-area: 1 / 1;
-  }
-
-  .card[data-overlay][data-variant] .media {
-    aspect-ratio: auto;
-    min-block-size: var(--picture-min);
-    max-block-size: none;
-  }
-
-  /* z-index, not position: the stretched link must still measure from the card. */
-  .card[data-overlay] .text {
-    z-index: 1;
-    align-self: end;
-    padding: var(--fade) 28px 24px;
-    /* White on a photograph, whatever the page theme. */
-    color-scheme: dark;
-    color: #fff;
-    background: linear-gradient(
-      to bottom,
-      rgb(0 0 0 / 0) 0,
-      rgb(0 0 0 / 0.12) calc(var(--fade) * 0.3),
-      rgb(0 0 0 / 0.38) calc(var(--fade) * 0.65),
-      rgb(0 0 0 / 0.62) var(--fade),
-      rgb(0 0 0 / 0.82) 100%
-    );
-    /* The picture's hairline, continued round the foot of the scrim. */
-    border: 1px solid var(--photo-edge);
-    border-block-start: 0;
-    border-end-start-radius: var(--radius-image);
-    border-end-end-radius: var(--radius-image);
-  }
-
-  .card[data-overlay] .kicker {
-    color: #fff;
-  }
-
-  .card[data-overlay] .dek {
-    color: rgb(255 255 255 / 0.92);
-  }
-}
-
 @media (width >= 64em) {
-  .card[data-overlay] {
-    --picture-min: var(--fill-min, 320px);
+  .card[data-variant="row"] {
+    --thumb: 144px;
+    grid-template-rows: minmax(0, 1fr);
+    align-content: stretch;
+    column-gap: 20px;
   }
 
-  /* The words keep to the left, so the right of the picture stays clean. */
-  .card[data-overlay] .headline {
-    max-inline-size: 36rem;
+  .card[data-variant="row"] .media {
+    aspect-ratio: auto;
+    min-block-size: calc(var(--thumb) * 2 / 3);
   }
 
-  .card[data-overlay] .dek {
-    max-inline-size: 34rem;
+  .card[data-variant="row"] .text {
+    row-gap: 6px;
   }
 }
 
 @media (width >= 75em) {
-  .card[data-overlay] .text {
-    padding: var(--fade) 32px 28px;
-  }
-
-  .card[data-overlay] .headline {
-    max-inline-size: 40rem;
+  .card[data-variant="row"] {
+    --thumb: 176px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .card:hover .media img {
-    scale: none;
+/* Large text on a small phone: the thumbnail gives its room to the words. */
+@media (width < 20em) {
+  .card {
+    --thumb: 64px;
   }
 }
 
 @media (forced-colors: active) {
   .media {
     forced-color-adjust: none;
-  }
-
-  .card[data-overlay] .text {
-    background: Canvas;
-    color: CanvasText;
-  }
-
-  .card[data-overlay] .kicker,
-  .card[data-overlay] .dek {
-    color: CanvasText;
   }
 }

@@ -1,0 +1,57 @@
+import Link from "next/link";
+import { Sparkline } from "@/components/charts/Sparkline";
+import { netChange } from "@/content/markets";
+import type { Instrument } from "@/content/types";
+import { direction } from "@/lib/charts";
+import { Change } from "./Change";
+import styles from "./MarketsTable.module.css";
+
+/**
+ * The markets table: last price, the day's move in the instrument's own units
+ * and in per cent, and the shape of the session. A real table, so the figures
+ * line up and a screen reader can read across a row.
+ */
+export function MarketsTable({ instruments, note }: { instruments: readonly Instrument[]; note: string }) {
+  return (
+    <div className={styles.wrap}>
+      <table className={styles.table}>
+        <caption className="sr-only">Markets: last price and the day’s change</caption>
+        <thead>
+          <tr>
+            <th scope="col">
+              <span className="sr-only">Market</span>
+            </th>
+            <th scope="col">Last</th>
+            <th scope="col" className={styles.net}>
+              Change
+            </th>
+            <th scope="col">% change</th>
+            <th scope="col" className={styles.trend}>
+              <span className="sr-only">Today</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {instruments.map((item) => (
+            <tr key={item.id} data-direction={direction(item.changePct)}>
+              <th scope="row">
+                <Link href={`/markets/data/${item.id}`} prefetch={false}>
+                  {item.name}
+                </Link>
+              </th>
+              <td>{item.value}</td>
+              <td className={`${styles.net} ${styles.move}`}>{netChange(item)}</td>
+              <td className={styles.move}>
+                <Change value={item.changePct} />
+              </td>
+              <td className={styles.trend}>
+                <Sparkline values={item.series} width={56} height={18} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className={`t-meta ${styles.note}`}>{note}</p>
+    </div>
+  );
+}

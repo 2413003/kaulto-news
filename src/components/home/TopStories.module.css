@@ -1,0 +1,115 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 20px;
+}
+
+/* The rail: stacked stories with a hairline between each pair. */
+.rail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  padding-block-start: 20px;
+  border-block-start: 1px solid var(--rule);
+}
+
+.rail li + li {
+  margin-block-start: 16px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--rule);
+}
+
+.row {
+  margin-block-start: 20px;
+  padding-block-start: 20px;
+  border-block-start: 1px solid var(--rule);
+}
+
+/* Tablets: the lead across the page, then the rail as two columns: its picture story, and the list. */
+@media (width >= 48em) {
+  .grid {
+    padding-block-start: 24px;
+    row-gap: 24px;
+  }
+
+  .rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    column-gap: var(--gutter);
+    padding-block-start: 24px;
+  }
+
+  /* The picture story takes the first column; the three rows fill the second. */
+  .rail li:first-child {
+    grid-row: 1 / -1;
+  }
+
+  .rail li:nth-child(2) {
+    margin-block-start: 0;
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+
+  /* A vertical hairline down the middle of the gutter. */
+  .rail {
+    position: relative;
+  }
+
+  .rail::before {
+    content: "";
+    position: absolute;
+    inset-block: 24px 0;
+    inset-inline-start: 50%;
+    border-inline-start: 1px solid var(--rule);
+  }
+
+  .row {
+    margin-block-start: 28px;
+    padding-block-start: 24px;
+  }
+}
+
+/* Desktop: lead on eight columns, rail on four, a vertical hairline in the gutter between. */
+@media (width >= 64em) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .grid > :first-child {
+    grid-column: span 8;
+  }
+
+  .rail {
+    position: relative;
+    grid-column: span 4;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+
+  .rail::before {
+    inset-block: 0;
+    inset-inline-start: calc(var(--gutter) / -2);
+  }
+
+  .rail li:first-child {
+    grid-row: auto;
+  }
+
+  .rail li:nth-child(2) {
+    margin-block-start: 16px;
+    padding-block-start: 16px;
+    border-block-start: 1px solid var(--rule);
+  }
+}
+
+/* Between 64em and 75em the rail is narrow: its thumbnails step down. */
+@media (64em <= width < 75em) {
+  .rail {
+    --thumb: 72px;
+  }
+}

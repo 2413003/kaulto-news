@@ -1,0 +1,83 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 20px;
+}
+
+/* Phones and tablets: the feature, then its list under a hairline. */
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--rule);
+}
+
+.list li + li {
+  margin-block-start: 16px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--rule);
+}
+
+/*
+ * Desktop: six columns each, a vertical hairline in the gutter. The three rows
+ * share the feature's height, so both columns end on the same line.
+ */
+@media (width >= 64em) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .list {
+    position: relative;
+    grid-template-rows: repeat(3, 1fr);
+    align-content: stretch;
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+
+  .list::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--gutter) / -2);
+    border-inline-start: 1px solid var(--rule);
+  }
+
+  /* A grid, so the story inside is as tall as its row. */
+  .list li {
+    display: grid;
+  }
+
+  .list li + li {
+    margin-block-start: 0;
+    padding-block-start: 18px;
+  }
+
+  .list li:not(:last-child) {
+    padding-block-end: 18px;
+  }
+
+  /*
+   * Mirrored: the list on the left, the feature on the right. The feature is
+   * still first in the markup; where the browser supports it, keyboard focus
+   * follows what is seen (list, then feature) rather than the source.
+   */
+  .grid[data-mirror] {
+    reading-flow: source-order;
+  }
+
+  .grid[data-mirror] .feature {
+    grid-area: 1 / 2;
+    reading-order: 1;
+  }
+
+  .grid[data-mirror] .list {
+    grid-area: 1 / 1;
+  }
+
+  .grid[data-mirror] .list::before {
+    inset-inline: auto calc(var(--gutter) / -2);
+  }
+}

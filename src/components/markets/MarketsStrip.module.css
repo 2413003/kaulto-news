@@ -19,32 +19,31 @@
   }
 }
 
-/* Sized in rem and by content, so larger text widens a cell instead of spilling out of it. */
+/* Sized by content, so larger text widens a cell instead of spilling out of it. */
 .cell {
   flex: none;
-  inline-size: max-content;
-  min-inline-size: 10.25rem;
   scroll-snap-align: start;
 }
 
 .cell + .cell {
   border-inline-start: 1px solid var(--rule);
-  padding-inline-start: 12px;
 }
 
-/* Name and trend on the first line, value and move on the second. */
+/*
+ * Phones and tablets: the name over the value and its move. Positioned, so the
+ * hidden screen-reader text inside is clipped with its cell when the row scrolls.
+ */
 .link {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    "name spark"
-    "figures figures";
-  align-items: center;
   align-content: center;
-  column-gap: 8px;
-  min-block-size: 52px;
-  padding-inline-end: 12px;
+  min-block-size: 48px;
+  padding-inline: 14px;
+  white-space: nowrap;
+}
+
+.cell:first-child .link {
+  padding-inline-start: 0;
 }
 
 /* Inside the cell: the strip is exactly as tall as its links, so an outer ring would be clipped. */
@@ -53,42 +52,23 @@
 }
 
 .name {
-  grid-area: name;
-  font-size: 0.75rem;
-  line-height: 1.33;
+  font-size: 0.6875rem;
+  line-height: 1.36;
   font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .figures {
-  grid-area: figures;
   display: flex;
+  align-items: baseline;
   gap: 8px;
-  font-size: 0.875rem;
-  line-height: 1.29;
+  font-size: 0.8125rem;
+  line-height: 1.38;
   font-weight: 500;
   font-variant-numeric: tabular-nums lining-nums;
-  white-space: nowrap;
 }
 
-.spark {
-  grid-area: spark;
-  inline-size: 44px;
-  block-size: auto;
-}
-
-.cell[data-direction="up"] .spark {
-  color: var(--up);
-}
-
-.cell[data-direction="down"] .spark {
-  color: var(--down);
-}
-
-.edition {
-  display: none;
+.change {
+  font-size: 0.75rem;
 }
 
 @media (hover: hover) {
@@ -99,32 +79,20 @@
   }
 }
 
-/* Tablets up: all five fit, in equal columns, and nothing scrolls. */
-@media (width >= 48em) {
+/*
+ * Small laptops up: the six share the row in equal cells. A cell never shrinks
+ * below its figures, so with enlarged text the row scrolls rather than collides.
+ */
+@media (width >= 64em) {
   .list {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(max-content, 1fr));
     margin-inline: 0;
     padding-inline: 0;
-    overflow: visible;
-  }
-
-  .cell {
-    inline-size: auto;
-    min-inline-size: 0;
-  }
-
-  .cell + .cell {
-    padding-inline-start: 8px;
   }
 
   .link {
-    column-gap: 6px;
-    padding-inline-end: 8px;
-  }
-
-  .figures {
-    gap: 6px;
+    padding-inline: 10px;
   }
 
   .cell:last-child .link {
@@ -132,51 +100,24 @@
   }
 }
 
-@media (width >= 64em) {
-  .cell + .cell {
-    padding-inline-start: 16px;
+/* Desktop: one line a cell. */
+@media (width >= 85em) {
+  .link {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-block-size: 0;
+    block-size: 40px;
+    padding-inline: 14px;
+    line-height: 40px;
   }
 
-  .link {
-    column-gap: 8px;
-    padding-inline-end: 16px;
+  .name {
+    font-size: 0.75rem;
+    line-height: inherit;
   }
 
   .figures {
-    gap: 8px;
-  }
-
-  .spark {
-    inline-size: 56px;
-  }
-}
-
-/* Wide screens: the strip ends with the edition line, which is where the date lives. */
-@media (width >= 85em) {
-  .inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    column-gap: var(--gutter);
-  }
-
-  .cell:last-child .link {
-    padding-inline-end: 16px;
-  }
-
-  .edition {
-    display: block;
-    padding-inline-start: var(--gutter);
-    border-inline-start: 1px solid var(--rule);
-    color: var(--ink-2);
-    font-size: 0.8125rem;
-    line-height: 52px;
-    white-space: nowrap;
-  }
-}
-
-@media (forced-colors: active) {
-  .cell[data-direction] .spark {
-    color: CanvasText;
+    line-height: inherit;
   }
 }

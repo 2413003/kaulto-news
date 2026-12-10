@@ -1,0 +1,123 @@
+.lists {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--module-gap);
+}
+
+.list li + li {
+  margin-block-start: 14px;
+  padding-block-start: 14px;
+  border-block-start: 1px solid var(--rule);
+}
+
+/* The lead column (a time or a numeral), the words, the thumbnail. */
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) 64px;
+  column-gap: 12px;
+  align-items: start;
+}
+
+.time {
+  padding-block-start: 1px;
+  font-size: 0.8125rem;
+  line-height: 1.24;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.rank {
+  color: var(--ink-3);
+  font-size: 1.75rem;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.text {
+  display: grid;
+  row-gap: 4px;
+  min-inline-size: 0;
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.link {
+  outline: none;
+  text-decoration: underline transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+  transition: text-decoration-color var(--fast) linear;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.row:has(.link:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+@media (hover: hover) {
+  .row:hover .link {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Very large text on a phone: the words take the row, the time or numeral sits above them. */
+@media (width < 20em) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4px;
+  }
+
+  .media {
+    display: none;
+  }
+}
+
+@media (width >= 48em) {
+  .row {
+    grid-template-columns: 3.5rem minmax(0, 1fr) 72px;
+    column-gap: 16px;
+  }
+
+  .rank {
+    font-size: 2rem;
+  }
+}
+
+/* Desktop: side by side, a vertical hairline in the gutter. */
+@media (width >= 64em) {
+  .lists {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .second {
+    position: relative;
+  }
+
+  .second::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--gutter) / -2);
+    border-inline-start: 1px solid var(--rule);
+  }
+}
+
+@media (forced-colors: active) {
+  .media {
+    forced-color-adjust: none;
+  }
+}

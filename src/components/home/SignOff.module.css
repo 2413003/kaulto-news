@@ -1,0 +1,100 @@
+/* A plain row between hairlines, not a coloured band: it must not outrank the journalism above it. */
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px var(--gutter);
+  align-items: center;
+  padding-block: 24px;
+  border-block: 1px solid var(--rule);
+}
+
+.pitch {
+  display: grid;
+  row-gap: 4px;
+}
+
+.line {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.47;
+}
+
+.form {
+  display: flex;
+  gap: 8px;
+}
+
+.form input {
+  flex: 1;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-control);
+  background: var(--ground);
+  font-size: 1rem;
+}
+
+.form input::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+.form input:focus-visible {
+  outline-offset: 1px;
+}
+
+.form button {
+  flex: none;
+  block-size: 44px;
+  padding-inline: 18px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-control);
+  background: var(--ink);
+  color: var(--ground);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.end {
+  padding-block: 16px 0;
+  text-wrap: balance;
+}
+
+.end a {
+  /* A 44px target on a 16px line. */
+  display: inline-block;
+  margin-block: -14px;
+  padding-block: 14px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .form button:hover {
+    background: color-mix(in oklab, var(--ink) 84%, var(--ground));
+  }
+}
+
+@media (width >= 64em) {
+  .inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-block: 28px;
+  }
+
+  .form {
+    justify-self: end;
+    inline-size: min(100%, 440px);
+  }
+}
+
+@media (forced-colors: active) {
+  .form button {
+    border-color: ButtonText;
+  }
+}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { footerNav, site } from "@/content/site";
+import { ThemeToggle } from "./ThemeToggle";
 import styles from "./Footer.module.css";
 
 export function Footer() {
@@ -16,7 +17,7 @@ export function Footer() {
         <nav aria-label="Footer" className={styles.columns}>
           {footerNav.map((group) => (
             <div key={group.title}>
-              <h2 className="t-kicker">{group.title}</h2>
+              <h2>{group.title}</h2>
               <ul>
                 {group.links.map((link) => (
                   <li key={link.href}>
@@ -35,7 +36,10 @@ export function Footer() {
             © 2026 Kaulto. Market data is delayed by at least 15 minutes. Stories, bylines and figures on
             this page are sample content.
           </p>
-          <Link href="/credits">Photo credits</Link>
+          <div className={styles.legalLinks}>
+            <Link href="/credits">Photo credits</Link>
+            <ThemeToggle className={styles.theme} />
+          </div>
         </div>
       </div>
     </footer>

@@ -4,87 +4,83 @@ import { Picture } from "./Picture";
 import type { ImageSlot } from "./sizes";
 import styles from "./StoryCard.module.css";
 
-export type CardVariant = "lead" | "feature" | "standard" | "opinion";
+/**
+ * "feature": a section's main story. A 16:9 picture, a large headline and the standfirst.
+ * "top":     the picture story at the head of a list. 16:9, a medium headline.
+ * "card":    one of a row of four. A 3:2 picture over the headline.
+ * "row":     a line in a section's list: headline with a 3:2 thumbnail beside it.
+ * "compact": a line in a tight list (the rail, Latest): headline with a square thumbnail.
+ *
+ * On phones every variant but "feature" and "top" becomes the same ruled row,
+ * headline left and square thumbnail right, unless `phoneCard` keeps it a picture.
+ */
+export type CardVariant = "feature" | "top" | "card" | "row" | "compact";
 
 interface StoryCardProps {
   story: Story;
-  variant?: CardVariant;
-  /** Phones: a half-width tile with a tall picture. Two of these sit side by side. */
-  phoneTile?: boolean;
-  /**
-   * How the picture gets its height on desktop.
-   * "fill": the card is as tall as its grid row and the picture takes what the words leave.
-   * "shared": the card's picture and words sit on its parent's two rows (subgrid), so
-   * neighbouring cards have pictures of one height and words that start on one line.
-   */
-  rows?: "fill" | "shared";
-  /** A tall picture: 4:5 on phones, square on tablets, the shared row's height on desktop. */
-  tall?: boolean;
-  /** The words sit on the picture, on a scrim, instead of beneath it. For the lead only. */
-  overlay?: boolean;
-  /** Which layout slot the picture fills; it decides the file and the `sizes` attribute. See ./sizes. */
+  variant: CardVariant;
+  /** Phones: keep a `card` as a full-width picture instead of folding it into a row. */
+  phoneCard?: boolean;
+  /** Print the time of publication beside the label. For lists; picture cards go without. */
+  time?: boolean;
+  /** Which layout slot the picture fills; it decides the `sizes` attribute. See ./sizes. */
   slot: ImageSlot;
-  /** Above-the-fold images load eagerly; exactly one per page is the preloaded LCP image. */
-  loading?: "lazy" | "eager" | "lcp";
+  loading?: "lazy" | "eager";
   className?: string;
 }
 
 const HEADLINE_CLASS: Record<CardVariant, string> = {
-  lead: "t-xl",
   feature: "t-l",
-  standard: "t-m",
-  opinion: "t-m",
+  top: "t-m",
+  card: "t-s",
+  row: "t-s",
+  compact: "t-xs",
 };
 
 /**
- * Every story on the page is one of these: picture, one kicker, headline.
+ * Every story on the page is one of these: a label, a headline and a picture.
  * The headline link is stretched over the whole card, so each story is a single
  * tab stop and the picture is as clickable as the words.
  */
 export function StoryCard({
   story,
-  variant = "standard",
-  phoneTile = false,
-  rows,
-  tall = false,
-  overlay = false,
+  variant,
+  phoneCard = false,
+  time = false,
   slot,
   loading = "lazy",
   className,
 }: StoryCardProps) {
   const { photo } = story;
-  const showDek = variant === "lead" || variant === "feature";
-  const isOpinion = variant === "opinion";
 
   return (
     <article
       className={[styles.card, className].filter(Boolean).join(" ")}
       data-variant={variant}
-      data-phone-tile={phoneTile || undefined}
-      data-rows={rows}
-      data-tall={tall || undefined}
-      data-overlay={overlay || undefined}
+      data-phone-card={phoneCard || undefined}
     >
       <div className={styles.media} style={{ backgroundColor: photo.color }}>
-        <Picture
-          photo={photo}
-          slot={slot}
-          // The headline carries the story; only the lead picture is described.
-          alt={variant === "lead" ? photo.alt : ""}
-          quality={variant === "lead" ? 60 : 75}
-          loading={loading}
-        />
+        {/* The headline carries the story, so the picture is decoration to a screen reader. */}
+        <Picture photo={photo} slot={slot} alt="" loading={loading} />
       </div>
       <div className={styles.text}>
-        <p className={`t-kicker ${styles.kicker}`}>
-          {isOpinion && story.author ? story.author.name : story.kicker}
+        <p className={styles.label}>
+          <span className="t-kicker">{story.kicker}</span>
+          {time && story.time ? (
+            <>
+              <span className="t-meta" aria-hidden="true">
+                ·
+              </span>
+              <time className="t-meta">{story.time}</time>
+            </>
+          ) : null}
         </p>
         <h3 className={`${HEADLINE_CLASS[variant]} ${styles.headline}`}>
           <Link href={story.href} prefetch={false} className={styles.link}>
             {story.headline}
           </Link>
         </h3>
-        {showDek ? <p className={`t-dek ${styles.dek}`}>{story.dek}</p> : null}
+        {variant === "feature" ? <p className={`t-dek ${styles.dek}`}>{story.dek}</p> : null}
       </div>
     </article>
   );

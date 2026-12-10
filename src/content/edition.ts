@@ -1,18 +1,24 @@
 import { cacheLife } from "next/cache";
-import { instrument, marketsAsOf, marketsChart, stripInstruments } from "./markets";
+import { marketsAsOf, marketsChart, stripInstruments, tableInstruments } from "./markets";
 import { stories } from "./stories";
+import type { RelatedLink } from "./types";
 
 const EDITION_ZONE = "Europe/London";
 /** Sample times, kept together so the page's clock readings agree (prices 16:30, edition 17:00). */
 const EDITION_UPDATED = "17:00 GMT";
-const NEXT_EDITION = "07:00";
+
+/** More on the lead's subject. Text only: the lead's photograph speaks for all three. */
+const leadRelated: readonly RelatedLink[] = [
+  { headline: "Why the yen still sets the price of risk", href: "/markets/why-the-yen-still-sets-the-price-of-risk" },
+  { headline: "In charts: where the money went, and where it is going", href: "/markets/in-charts-where-the-money-went-and-where-it-is-going" },
+];
 
 /**
- * Today's edition: which story runs where. The page is finite by design, so the
- * ranking is explicit here rather than derived from a feed.
+ * Today's front page: which story runs where. The ranking is explicit here
+ * rather than derived from a feed, the way an editor lays out a front.
  *
- * Cached for hours, like a real edition: the date is read once per revalidation,
- * which keeps the page a static prerender.
+ * Cached for hours: the date is read once per revalidation, which keeps the
+ * page a static prerender.
  */
 export async function getEdition() {
   "use cache";
@@ -24,6 +30,7 @@ export async function getEdition() {
     weekday: "long",
     day: "numeric",
     month: "long",
+    year: "numeric",
     timeZone: EDITION_ZONE,
   }).format(now);
   const isoDate = new Intl.DateTimeFormat("en-CA", {
@@ -34,52 +41,52 @@ export async function getEdition() {
   }).format(now);
 
   const edition = {
-    front: {
+    top: {
       lead: stories.leadSkyline,
-      /**
-       * Set the lead's headline on its photograph (tablets up). Switch off for a
-       * picture that is bright or busy in its lower third, or has a face there.
-       */
-      leadOnPicture: true,
-      seconds: [stories.centralBank, stories.chips],
-      more: [stories.grid, stories.lithium, stories.glacier],
+      related: leadRelated,
+      /** The column beside the lead: the first story runs with a large picture, the rest as a list. */
+      rail: [stories.centralBank, stories.chips, stories.oil, stories.mumbai],
+      /** The row under the lead. */
+      row: [stories.grid, stories.lithium, stories.glacier, stories.wind],
     },
-    /** Each section: one wide feature and two stories whose pictures work as tall crops. */
+    markets: {
+      strip: stripInstruments,
+      table: tableInstruments,
+      chart: marketsChart,
+      /** The stories behind the day's moves. */
+      stories: [stories.tokyo, stories.gold],
+      asOf: marketsAsOf,
+    },
+    opinion: [stories.opStaircase, stories.opLighthouse, stories.opLibrary, stories.opClockwork],
     companies: {
       feature: stories.airliner,
-      beside: [stories.oil, stories.steel],
+      list: [stories.steel, stories.containerShip, stories.ev],
     },
     economy: {
       feature: stories.capitol,
-      beside: [stories.housing, stories.wheat],
+      list: [stories.housing, stories.wheat, stories.marketProduce],
     },
-    dossier: stories.dossier,
+    longRead: stories.dossier,
     technology: [stories.dataCenter, stories.robots, stories.rocket],
-    opinion: [stories.opStaircase, stories.opLighthouse, stories.opLibrary, stories.opClockwork],
-    markets: {
-      strip: stripInstruments,
-      chart: marketsChart,
-      /** Two figures worth a second look, each with the story that explains it. */
-      pairs: [
-        { instrument: instrument("nky"), story: stories.tokyo },
-        { instrument: instrument("gold"), story: stories.gold },
-      ],
-      asOf: marketsAsOf,
-    },
+    /** Newest first. Each carries the time it was published. */
+    latest: [stories.port, stories.exchange, stories.singapore, stories.cash, stories.copperMine],
+    /** What readers are opening most. These already appear above. */
+    mostRead: [stories.leadSkyline, stories.dossier, stories.chips, stories.housing, stories.opStaircase],
   } as const;
 
   const storyCount =
     1 +
-    edition.front.seconds.length +
-    edition.front.more.length +
+    edition.top.rail.length +
+    edition.top.row.length +
+    edition.markets.stories.length +
+    edition.opinion.length +
     1 +
-    edition.companies.beside.length +
-    edition.markets.pairs.length +
+    edition.companies.list.length +
     1 +
-    edition.economy.beside.length +
+    edition.economy.list.length +
     1 +
     edition.technology.length +
-    edition.opinion.length;
+    edition.latest.length;
 
   return {
     ...edition,
@@ -87,7 +94,6 @@ export async function getEdition() {
     isoDate,
     storyCount,
     updated: EDITION_UPDATED,
-    nextEdition: NEXT_EDITION,
   };
 }
 

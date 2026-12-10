@@ -1,15 +1,20 @@
-/* An ink band: the subtree flips to the dark palette whatever the page theme. */
+/*
+ * An ink band. Its colour is chosen in the page's palette; its content then
+ * uses the dark palette whatever the page theme.
+ */
 .footer {
-  color-scheme: dark;
-  background: var(--ground-band);
-  color: var(--ink);
+  margin-block-start: var(--module-gap);
   border-block-start: 1px solid var(--rule);
+  background: var(--ground-band);
 }
 
 .inner {
+  color-scheme: dark;
+  color: var(--ink);
   display: grid;
-  gap: 40px;
-  padding-block: 48px 32px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  padding-block: 40px 24px;
 }
 
 .brand {
@@ -19,8 +24,8 @@
 }
 
 .brand p {
-  color: var(--ink-2);
-  font-size: 0.9375rem;
+  color: var(--ink-3);
+  font-size: 0.8125rem;
 }
 
 .wordmark {
@@ -28,43 +33,45 @@
   display: inline-flex;
   align-items: center;
   min-block-size: 44px;
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: 1.875rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.045em;
   line-height: 1;
 }
 
 .columns {
   display: grid;
-  grid-template-columns: repeat(var(--tile-cols), minmax(0, 1fr));
-  gap: 32px var(--gutter);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px var(--gutter);
 }
 
 .columns h2 {
-  margin-block-end: 8px;
-  color: var(--ink-2);
+  margin-block-end: 6px;
+  color: var(--ink-3);
+  font-size: 0.75rem;
+  line-height: 1.34;
+  font-weight: 600;
 }
 
 .columns a {
   display: inline-flex;
   align-items: center;
   min-block-size: 44px;
-  font-size: 0.9375rem;
+  font-size: 0.8125rem;
   font-weight: 500;
 }
 
-/* One row under a rule the full width of the grid: the small print, and where the pictures came from. */
+/* One row under a hairline: the small print, where the pictures came from, and the theme switch. */
 .legal {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 4px 32px;
-  padding-block-start: 20px;
+  padding-block-start: 12px;
   border-block-start: 1px solid var(--rule);
-  color: var(--ink-2);
-  font-size: 0.8125rem;
+  color: var(--ink-3);
+  font-size: 0.75rem;
   line-height: 1.5;
 }
 
@@ -72,15 +79,31 @@
   max-inline-size: 90ch;
 }
 
-.legal a {
+.legalLinks {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legalLinks a {
   display: inline-flex;
   align-items: center;
   min-block-size: 44px;
+  color: var(--ink);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  color: var(--ink);
   white-space: nowrap;
+}
+
+.theme {
+  margin-inline-end: -12px;
+}
+
+@media (width < 20em) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (hover: hover) {
@@ -93,11 +116,11 @@
 
 @media (width >= 48em) {
   .columns {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .columns a {
-    min-block-size: 36px;
+    min-block-size: 32px;
   }
 }
 
@@ -105,7 +128,7 @@
   .inner {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--gutter);
-    padding-block: 64px 32px;
+    padding-block: 48px 24px;
   }
 
   .brand {

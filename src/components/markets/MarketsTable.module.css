@@ -1,0 +1,156 @@
+.wrap {
+  min-inline-size: 0;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  line-height: 1.38;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.table th,
+.table td {
+  padding: 0 0 0 12px;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.table thead th {
+  padding-block-end: 8px;
+  color: var(--ink-3);
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+.table tbody th,
+.table tbody td {
+  block-size: 45px;
+  border-block-start: 1px solid var(--rule);
+  font-weight: 500;
+}
+
+.table tr > :first-child {
+  padding-inline-start: 0;
+  text-align: start;
+}
+
+.table tbody th {
+  font-weight: 600;
+}
+
+/* The name is the row's link; it fills the cell beneath the rule, so the target is 44px. */
+.table tbody th a {
+  display: flex;
+  align-items: center;
+  block-size: 44px;
+}
+
+.table tbody tr[data-direction="up"] .move {
+  color: var(--up);
+}
+
+.table tbody tr[data-direction="down"] .move {
+  color: var(--down);
+}
+
+.trend {
+  inline-size: 68px;
+}
+
+.trend svg {
+  margin-inline-start: auto;
+  color: var(--ink-3);
+}
+
+.note {
+  margin-block-start: 12px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--rule);
+}
+
+/* Phones: name, last and the percentage. The move in points and the trend need more room. */
+.net,
+.trend {
+  display: none;
+}
+
+@media (hover: hover) {
+  .table tbody th a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+}
+
+@media (width >= 30em) {
+  .trend {
+    display: table-cell;
+  }
+}
+
+@media (width >= 48em) {
+  .net {
+    display: table-cell;
+  }
+}
+
+/* The table shares the row with the chart here and its column is narrow until 75em. */
+@media (64em <= width < 75em) {
+  .net {
+    display: none;
+  }
+}
+
+/*
+ * Very large text on a phone: three columns of figures no longer fit, so each
+ * row stacks: the name, then the price and the change beneath it.
+ */
+@media (width < 20em) {
+  .table,
+  .table tbody {
+    display: block;
+  }
+
+  .table thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 12px;
+    padding-block: 6px 10px;
+    border-block-start: 1px solid var(--rule);
+  }
+
+  .table tbody th,
+  .table tbody td {
+    display: block;
+    block-size: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .table tbody th {
+    flex: 0 0 100%;
+    white-space: normal;
+  }
+
+  .table tbody th a {
+    block-size: auto;
+    min-block-size: 44px;
+  }
+}
+
+@media (forced-colors: active) {
+  .table tbody tr[data-direction] .move {
+    color: CanvasText;
+  }
+}

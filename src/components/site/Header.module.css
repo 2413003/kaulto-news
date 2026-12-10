@@ -1,184 +1,329 @@
-.header {
+/*
+ * Row one: the nameplate, centred between the menu and the account links.
+ * On phones and tablets this row is the sticky bar; on desktop it scrolls away
+ * and the navigation row below takes over.
+ */
+.masthead {
   position: sticky;
   inset-block-start: 0;
   z-index: 50;
   background: var(--ground);
-  border-block-end: 1px solid var(--rule);
+  border-block-end: 1px solid var(--ink);
 }
 
-.bar {
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+  block-size: 52px;
+}
+
+.tools {
   display: flex;
   align-items: center;
   gap: 4px;
-  block-size: var(--header-h);
-}
-
-.icon {
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  inline-size: 44px;
-  block-size: 44px;
-  border-radius: 50%;
-  color: var(--ink);
-}
-
-.icon:first-child {
   margin-inline-start: -10px;
 }
 
-.icon svg {
+.tool {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-inline-size: 44px;
+  block-size: 44px;
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.tool svg {
+  flex: none;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
+  stroke-width: 1.75;
+  stroke-linecap: square;
+}
+
+.toolLabel,
+.search {
+  display: none;
+}
+
+.wordmark,
+.navMark {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .wordmark {
-  display: inline-flex;
-  align-items: center;
   min-block-size: 44px;
-  margin-inline-end: auto;
   padding-inline: 4px;
-  font-family: var(--font-serif), Georgia, serif;
   font-size: 1.625rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1;
 }
 
-.nav {
-  display: none;
-  margin-inline-end: auto;
-}
-
-.nav ul {
-  display: flex;
-}
-
-.nav a {
-  display: inline-flex;
-  align-items: center;
-  block-size: var(--header-h);
-  padding-inline: 12px;
-  font-size: 0.9375rem;
-  font-weight: 500;
-}
-
-.actions {
+.account {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 4px;
 }
 
-.theme,
 .signIn {
   display: none;
-}
-
-.signIn {
   align-items: center;
-  white-space: nowrap;
   min-block-size: 44px;
   padding-inline: 12px;
-  font-size: 0.9375rem;
+  font-size: 0.8125rem;
   font-weight: 500;
+  white-space: nowrap;
 }
 
+/* Solid ink, hard-edged: the one button on the page. */
 .subscribe {
+  position: relative;
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
-  min-block-size: 36px;
-  margin-inline-start: 4px;
-  padding-inline: 14px;
+  min-block-size: 32px;
+  padding-inline: 12px;
   /* Invisible until forced colours need it to give the button a shape. */
   border: 1px solid transparent;
   border-radius: var(--radius-control);
-  background: var(--accent);
-  white-space: nowrap;
-  color: var(--on-accent);
-  font-size: 0.9375rem;
+  background: var(--ink);
+  color: var(--ground);
+  font-size: 0.75rem;
   font-weight: 600;
-  /* A 44px target around a 36px button. */
-  position: relative;
+  white-space: nowrap;
 }
 
+/* A 44px target around the button. */
 .subscribe::after {
   content: "";
   position: absolute;
-  inset: -4px 0;
+  inset: -6px 0;
 }
 
 /* Very large text on a phone: the bar keeps the menu and the name; Subscribe is in the menu. */
 @media (width < 20em) {
-  .actions .subscribe {
+  .account .subscribe {
     display: none;
   }
 }
 
+/* The navigation row: desktop only. Phones and tablets find the sections in the menu. */
+.navBar {
+  display: none;
+}
+
 @media (hover: hover) {
-  .icon:hover {
+  .tool:hover {
     background: var(--ground-soft);
   }
 
-  /* A 2px ink underline on the bar's bottom edge. */
-  .nav a:hover {
-    box-shadow: inset 0 -2px 0 var(--ink);
-  }
-
   .signIn:hover,
-  .menuSignIn:hover {
+  .menuSignIn:hover,
+  .nav a:hover {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
   }
 
   .subscribe:hover {
-    background: color-mix(in oklab, var(--accent) 88%, var(--ink));
+    background: color-mix(in oklab, var(--ink) 84%, var(--ground));
   }
 }
 
 @media (width >= 48em) {
+  .top {
+    block-size: 56px;
+  }
+
   .wordmark {
-    font-size: 1.875rem;
+    font-size: 2rem;
+  }
+
+  .search,
+  .signIn {
+    display: inline-flex;
   }
 
   .subscribe {
-    min-block-size: 40px;
-    padding-inline: 18px;
+    min-block-size: 36px;
+    padding-inline: 16px;
+    font-size: 0.8125rem;
+  }
+
+  .subscribe::after {
+    inset: -4px 0;
   }
 }
 
 @media (width >= 64em) {
+  .masthead {
+    position: static;
+    border-block-end: 1px solid var(--rule);
+  }
+
+  .top {
+    block-size: 60px;
+  }
+
+  .tools {
+    gap: 8px;
+    margin-inline-start: -8px;
+  }
+
+  .tool {
+    padding-inline: 8px;
+  }
+
+  .tool svg {
+    inline-size: 20px;
+    block-size: 20px;
+  }
+
+  .toolLabel {
+    display: inline;
+  }
+
   .wordmark {
-    margin-inline-end: 20px;
+    font-size: 2.5rem;
+  }
+
+  .account {
+    gap: 8px;
+  }
+
+  /* Row two: the sections, ruled off beneath in ink. This is the row that sticks. */
+  .navBar {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 50;
+    display: block;
+    background: var(--ground);
+    border-block-end: 1px solid var(--ink);
+  }
+
+  .navInner {
+    display: flex;
+    align-items: center;
+    block-size: 40px;
   }
 
   .nav {
-    display: block;
+    min-inline-size: 0;
+    margin-inline-end: auto;
   }
 
-  .theme {
-    display: inline-grid;
+  .nav ul {
+    display: flex;
+    gap: 22px;
+  }
+
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    block-size: 40px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+  }
+
+  .date,
+  .navBar .stuckEnd {
+    display: none;
+  }
+
+  /*
+   * The small menu button and nameplate slide into the row when it sticks: a
+   * zero-width grid column that opens to the width of its content.
+   */
+  .stuckStart {
+    display: grid;
+    grid-template-columns: 0fr;
+    visibility: hidden;
+    transition: grid-template-columns 180ms ease-out;
+  }
+
+  .stuckStart > div {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-inline-size: 0;
+    overflow: hidden;
+  }
+
+  .stuckStart .tool {
+    padding-inline: 0;
+    margin-inline-start: -10px;
+  }
+
+  .navMark {
+    block-size: 40px;
+    padding-inline-end: 24px;
+    font-size: 1.3125rem;
+  }
+
+  .navBar[data-stuck] .stuckStart {
+    grid-template-columns: 1fr;
+    visibility: visible;
   }
 }
 
 @media (width >= 75em) {
-  .signIn {
+  .nav ul {
+    gap: 28px;
+  }
+
+  .date {
+    display: block;
+    color: var(--ink-3);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  /* Stuck: the date gives way to Subscribe. Neither moves anything else in the row. */
+  .navBar[data-stuck] .date {
+    display: none;
+  }
+
+  .navBar[data-stuck] .stuckEnd {
     display: inline-flex;
+    min-block-size: 28px;
+    padding-inline: 12px;
+    font-size: 0.75rem;
+  }
+
+  .navBar .stuckEnd::after {
+    inset: -8px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stuckStart {
+    transition: none;
   }
 }
 
 /* Inside the menu */
 
-.search {
+.menuSearch {
   display: flex;
   align-items: center;
   border-block-end: 1px solid var(--ink);
 }
 
-.search input {
+.menuSearch input {
   flex: 1;
   min-inline-size: 0;
   block-size: 48px;
@@ -188,25 +333,24 @@
   outline-offset: -2px;
 }
 
-.search input::placeholder {
-  color: var(--ink-2);
+.menuSearch input::placeholder {
+  color: var(--ink-3);
   opacity: 1;
 }
 
-.search button {
+.menuSearch button {
   display: inline-grid;
   place-items: center;
   inline-size: 44px;
   block-size: 44px;
   margin-inline-end: -10px;
-  border-radius: 50%;
 }
 
-.search svg {
+.menuSearch svg {
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
+  stroke-width: 1.75;
+  stroke-linecap: square;
 }
 
 .menuNav {
@@ -217,16 +361,15 @@
 .menuPrimary a {
   display: flex;
   align-items: center;
-  min-block-size: 52px;
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: 1.625rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  min-block-size: 48px;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .menuMore {
   display: grid;
-  grid-template-columns: repeat(var(--tile-cols), minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--gutter);
   padding-block-start: 16px;
   border-block-start: 1px solid var(--rule);
@@ -236,8 +379,14 @@
   display: flex;
   align-items: center;
   min-block-size: 44px;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 500;
+}
+
+@media (width < 20em) {
+  .menuMore {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (hover: hover) {
@@ -257,8 +406,13 @@
 }
 
 .menuFoot .subscribe {
-  margin-inline-start: 0;
   min-block-size: 44px;
+  padding-inline: 18px;
+  font-size: 0.875rem;
+}
+
+.menuFoot .subscribe::after {
+  content: none;
 }
 
 .menuSignIn {
@@ -266,10 +420,16 @@
   align-items: center;
   min-block-size: 44px;
   padding-inline: 12px;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 500;
 }
 
 .menuTheme {
   margin-inline-start: auto;
+}
+
+@media (forced-colors: active) {
+  .subscribe {
+    border-color: ButtonText;
+  }
 }

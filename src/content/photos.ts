@@ -2,41 +2,33 @@
 import type { Photo } from "./types";
 
 import leadSkyline from "./photos/lead-skyline.jpg";
-import leadSkylinePortrait from "./photos/lead-skyline.portrait.jpg";
 import centralBank from "./photos/central-bank.jpg";
-import centralBankPortrait from "./photos/central-bank.portrait.jpg";
 import chips from "./photos/chips.jpg";
-import chipsPortrait from "./photos/chips.portrait.jpg";
-import grid from "./photos/grid.jpg";
-import gridPortrait from "./photos/grid.portrait.jpg";
-import lithium from "./photos/lithium.jpg";
-import lithiumPortrait from "./photos/lithium.portrait.jpg";
-import glacier from "./photos/glacier.jpg";
-import glacierPortrait from "./photos/glacier.portrait.jpg";
-import airliner from "./photos/airliner.jpg";
-import airlinerPortrait from "./photos/airliner.portrait.jpg";
 import oil from "./photos/oil.jpg";
-import oilPortrait from "./photos/oil.portrait.jpg";
-import steel from "./photos/steel.jpg";
-import steelPortrait from "./photos/steel.portrait.jpg";
+import mumbai from "./photos/mumbai.jpg";
+import grid from "./photos/grid.jpg";
+import lithium from "./photos/lithium.jpg";
+import glacier from "./photos/glacier.jpg";
+import wind from "./photos/wind.jpg";
 import tokyo from "./photos/tokyo.jpg";
-import tokyoPortrait from "./photos/tokyo.portrait.jpg";
 import gold from "./photos/gold.jpg";
-import goldPortrait from "./photos/gold.portrait.jpg";
+import airliner from "./photos/airliner.jpg";
+import steel from "./photos/steel.jpg";
+import containerShip from "./photos/container-ship.jpg";
+import ev from "./photos/ev.jpg";
 import capitol from "./photos/capitol.jpg";
-import capitolPortrait from "./photos/capitol.portrait.jpg";
 import housing from "./photos/housing.jpg";
-import housingPortrait from "./photos/housing.portrait.jpg";
 import wheat from "./photos/wheat.jpg";
-import wheatPortrait from "./photos/wheat.portrait.jpg";
+import marketProduce from "./photos/market-produce.jpg";
 import dossier from "./photos/dossier.jpg";
-import dossierPortrait from "./photos/dossier.portrait.jpg";
 import dataCenter from "./photos/data-center.jpg";
-import dataCenterPortrait from "./photos/data-center.portrait.jpg";
 import robots from "./photos/robots.jpg";
-import robotsPortrait from "./photos/robots.portrait.jpg";
 import rocket from "./photos/rocket.jpg";
-import rocketPortrait from "./photos/rocket.portrait.jpg";
+import port from "./photos/port.jpg";
+import exchange from "./photos/exchange.jpg";
+import singapore from "./photos/singapore.jpg";
+import cash from "./photos/cash.jpg";
+import copperMine from "./photos/copper-mine.jpg";
 import opStaircase from "./photos/op-staircase.jpg";
 import opLighthouse from "./photos/op-lighthouse.jpg";
 import opLibrary from "./photos/op-library.jpg";
@@ -46,7 +38,6 @@ export const photos = {
   leadSkyline: {
     id: "lead-skyline",
     image: leadSkyline,
-    portrait: leadSkylinePortrait,
     alt: "Hong Kong's skyscrapers and Victoria Harbour glowing at night, seen from Victoria Peak under a hazy blue sky.",
     focal: [48, 36],
     color: "#5e5859",
@@ -62,7 +53,6 @@ export const photos = {
   centralBank: {
     id: "central-bank",
     image: centralBank,
-    portrait: centralBankPortrait,
     alt: "The pale stone Bank of England building in London under a clear blue sky, with red buses passing at street level.",
     focal: [52, 50],
     color: "#778a9d",
@@ -78,7 +68,6 @@ export const photos = {
   chips: {
     id: "chips",
     image: chips,
-    portrait: chipsPortrait,
     alt: "Close-up of a silicon wafer whose grid of chips shimmers in bands of red, green and violet light.",
     focal: [50, 52],
     color: "#3c352f",
@@ -91,10 +80,39 @@ export const photos = {
       changes: "Cropped.",
     },
   },
+  oil: {
+    id: "oil",
+    image: oil,
+    alt: "An offshore oil platform with a tall flare boom stands in a deep blue sea, flanked by two small support vessels.",
+    focal: [52, 64],
+    color: "#4e7b9a",
+    credit: {
+      artist: "Divulgação Petrobras / ABr",
+      licence: "CC BY 3.0 br",
+      licenceUrl: "https://creativecommons.org/licenses/by/3.0/br/deed.en",
+      source: "https://commons.wikimedia.org/wiki/File:Oil_platform_P-51_(Brazil).jpg",
+      title: "Oil platform P-51 (Brazil)",
+      changes: "Cropped.",
+    },
+  },
+  mumbai: {
+    id: "mumbai",
+    image: mumbai,
+    alt: "The red-domed Taj Mahal Palace hotel and the Gateway of India seen across the harbour in Mumbai, with ferries moored in front.",
+    focal: [38, 47],
+    color: "#91999d",
+    credit: {
+      artist: "iMahesh",
+      licence: "CC BY-SA 4.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+      source: "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Taj_Palace_Hotel_and_Taj_Tower_with_the_iconic_Gateway_of_India_in_the_background.jpg",
+      title: "Panoramic view of Taj Palace Hotel and Taj Tower with the iconic Gateway of India in the background",
+      changes: "Cropped.",
+    },
+  },
   grid: {
     id: "grid",
     image: grid,
-    portrait: gridPortrait,
     alt: "A cluster of high-voltage electricity pylons and power lines above a green field under a pale blue sky.",
     focal: [58, 50],
     color: "#9eadb5",
@@ -110,7 +128,6 @@ export const photos = {
   lithium: {
     id: "lithium",
     image: lithium,
-    portrait: lithiumPortrait,
     alt: "An orange mountain at sunrise mirrored in the shallow water of a pale salt flat under a clear sky.",
     focal: [49, 50],
     color: "#a3a3aa",
@@ -126,7 +143,6 @@ export const photos = {
   glacier: {
     id: "glacier",
     image: glacier,
-    portrait: glacierPortrait,
     alt: "An iceberg in still Arctic water with its turquoise underside visible beneath the dark blue surface.",
     focal: [52, 40],
     color: "#566972",
@@ -139,58 +155,24 @@ export const photos = {
       changes: "Cropped.",
     },
   },
-  airliner: {
-    id: "airliner",
-    image: airliner,
-    portrait: airlinerPortrait,
-    alt: "A jumbo jet in silhouette on final approach passes just above the setting sun in a deep orange sky.",
-    focal: [47, 31],
-    color: "#632d04",
+  wind: {
+    id: "wind",
+    image: wind,
+    alt: "Offshore wind turbines standing in a calm, misty blue sea with their reflections on the water.",
+    focal: [41, 52],
+    color: "#6384a4",
     credit: {
-      artist: "N509FZ",
-      licence: "CC BY-SA 4.0",
-      licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-      source: "https://commons.wikimedia.org/wiki/File:B-2480_approaching_PEK_36R_at_sunset_(20201112164521).jpg",
-      title: "B-2480 approaching PEK 36R at sunset (20201112164521)",
-      changes: "Cropped.",
-    },
-  },
-  oil: {
-    id: "oil",
-    image: oil,
-    portrait: oilPortrait,
-    alt: "An offshore oil platform with a tall flare boom stands in a deep blue sea, flanked by two small support vessels.",
-    focal: [52, 64],
-    color: "#4e7b9a",
-    credit: {
-      artist: "Divulgação Petrobras / ABr",
-      licence: "CC BY 3.0 br",
-      licenceUrl: "https://creativecommons.org/licenses/by/3.0/br/deed.en",
-      source: "https://commons.wikimedia.org/wiki/File:Oil_platform_P-51_(Brazil).jpg",
-      title: "Oil platform P-51 (Brazil)",
-      changes: "Cropped.",
-    },
-  },
-  steel: {
-    id: "steel",
-    image: steel,
-    portrait: steelPortrait,
-    alt: "Molten metal pours from a furnace into a ladle in a dark foundry, throwing sparks past two silhouetted workers.",
-    focal: [46, 50],
-    color: "#512307",
-    credit: {
-      artist: "Goodwin Steel Casting",
-      licence: "CC BY-SA 2.0",
-      licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
-      source: "https://commons.wikimedia.org/wiki/File:Transferring_molten_metal_from_the_furnace_to_the_ladle.jpg",
-      title: "Transferring molten metal from the furnace to the ladle",
+      artist: "Original: Andy Dingley; Edit: Muhammad",
+      licence: "CC BY-SA 3.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+      source: "https://commons.wikimedia.org/wiki/File:Barrow_Offshore_wind_turbines_NR.jpg",
+      title: "Barrow Offshore wind turbines NR",
       changes: "Cropped.",
     },
   },
   tokyo: {
     id: "tokyo",
     image: tokyo,
-    portrait: tokyoPortrait,
     alt: "Tokyo Tower glowing orange among dark skyscrapers and city lights at night.",
     focal: [50, 42],
     color: "#32444a",
@@ -206,7 +188,6 @@ export const photos = {
   gold: {
     id: "gold",
     image: gold,
-    portrait: goldPortrait,
     alt: "Rows of stamped gold bullion bars stretching into a dark, softly blurred background.",
     focal: [50, 60],
     color: "#614e22",
@@ -219,10 +200,69 @@ export const photos = {
       changes: "Cropped.",
     },
   },
+  airliner: {
+    id: "airliner",
+    image: airliner,
+    alt: "A jumbo jet in silhouette on final approach passes just above the setting sun in a deep orange sky.",
+    focal: [47, 31],
+    color: "#632d04",
+    credit: {
+      artist: "N509FZ",
+      licence: "CC BY-SA 4.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+      source: "https://commons.wikimedia.org/wiki/File:B-2480_approaching_PEK_36R_at_sunset_(20201112164521).jpg",
+      title: "B-2480 approaching PEK 36R at sunset (20201112164521)",
+      changes: "Cropped.",
+    },
+  },
+  steel: {
+    id: "steel",
+    image: steel,
+    alt: "Molten metal pours from a furnace into a ladle in a dark foundry, throwing sparks past two silhouetted workers.",
+    focal: [46, 50],
+    color: "#512307",
+    credit: {
+      artist: "Goodwin Steel Casting",
+      licence: "CC BY-SA 2.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+      source: "https://commons.wikimedia.org/wiki/File:Transferring_molten_metal_from_the_furnace_to_the_ladle.jpg",
+      title: "Transferring molten metal from the furnace to the ladle",
+      changes: "Cropped.",
+    },
+  },
+  containerShip: {
+    id: "container-ship",
+    image: containerShip,
+    alt: "A container ship crosses deep blue water beneath ochre cliffs, with a small white lighthouse in the foreground.",
+    focal: [47, 34],
+    color: "#456d8a",
+    credit: {
+      artist: "Frank Schulenburg",
+      licence: "CC BY-SA 4.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+      source: "https://commons.wikimedia.org/wiki/File:Mile_Rocks_Light_with_Container_ship_Sealand_Balboa_outside_the_Golden_Gate.jpg",
+      title: "Mile Rocks Light with Container ship Sealand Balboa outside the Golden Gate",
+      changes: "Cropped.",
+    },
+  },
+  ev: {
+    id: "ev",
+    image: ev,
+    alt: "A long row of new white and black electric cars parked on a harbour quay above dark blue water.",
+    focal: [50, 58],
+    color: "#92a9be",
+    credit: {
+      artist: "Dietmar Rabich",
+      licence: "CC BY-SA 4.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+      source: "https://commons.wikimedia.org/wiki/File:Bremerhaven,_%C3%9Cberseehafen,_Kaiserhafen_--_2024_--_2256.jpg",
+      title: "Bremerhaven, Überseehafen, Kaiserhafen -- 2024 -- 2256",
+      changes: "Cropped.",
+    },
+  },
   capitol: {
     id: "capitol",
     image: capitol,
-    portrait: capitolPortrait,
     alt: "The United States Capitol at dusk, its white dome and facade lit against a deep blue sky above an empty plaza.",
     focal: [50, 40],
     color: "#323e5b",
@@ -238,7 +278,6 @@ export const photos = {
   housing: {
     id: "housing",
     image: housing,
-    portrait: housingPortrait,
     alt: "A close view of an apartment tower facade, white angular window frames stepping diagonally across dark windows in a repeating pattern.",
     focal: [50, 50],
     color: "#686969",
@@ -254,7 +293,6 @@ export const photos = {
   wheat: {
     id: "wheat",
     image: wheat,
-    portrait: wheatPortrait,
     alt: "A combine harvester seen from directly above cutting a strip through a ripe grain field.",
     focal: [42, 43],
     color: "#847051",
@@ -267,10 +305,24 @@ export const photos = {
       changes: "Cropped.",
     },
   },
+  marketProduce: {
+    id: "market-produce",
+    image: marketProduce,
+    alt: "A market stall packed edge to edge with pyramids of brightly coloured fruit and small price tags.",
+    focal: [50, 50],
+    color: "#8b7c4f",
+    credit: {
+      artist: "Wilfredo Rodríguez (Wilfredor)",
+      licence: "CC BY-SA 4.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+      source: "https://commons.wikimedia.org/wiki/File:Municipal_Market_of_S%C3%A3o_Paulo_city.jpg",
+      title: "Municipal Market of São Paulo city",
+      changes: "Cropped.",
+    },
+  },
   dossier: {
     id: "dossier",
     image: dossier,
-    portrait: dossierPortrait,
     alt: "Skyscraper tops rise out of a sea of fog over Dubai at sunrise, with the sun low on an orange horizon.",
     focal: [42, 46],
     color: "#7e818c",
@@ -286,7 +338,6 @@ export const photos = {
   dataCenter: {
     id: "data-center",
     image: dataCenter,
-    portrait: dataCenterPortrait,
     alt: "A long aisle between two rows of black server racks with blue angular panels, receding to a vanishing point under a blue-lit ceiling.",
     focal: [50, 42],
     color: "#3e435f",
@@ -302,7 +353,6 @@ export const photos = {
   robots: {
     id: "robots",
     image: robots,
-    portrait: robotsPortrait,
     alt: "A red robotic arm lowers a part onto a bare car body on a bright white factory floor.",
     focal: [54, 50],
     color: "#807776",
@@ -318,7 +368,6 @@ export const photos = {
   rocket: {
     id: "rocket",
     image: rocket,
-    portrait: rocketPortrait,
     alt: "A white rocket rises on a column of flame above its launch tower, with white exhaust clouds spreading below and blue ocean behind.",
     focal: [71, 32],
     color: "#455e70",
@@ -328,6 +377,81 @@ export const photos = {
       licenceUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
       source: "https://commons.wikimedia.org/wiki/File:SES-10_Launch_-_world%27s_first_reflight_of_an_orbital_class_rocket_(33361035200).jpg",
       title: "SES-10 Launch - world's first reflight of an orbital class rocket (33361035200)",
+      changes: "Cropped.",
+    },
+  },
+  port: {
+    id: "port",
+    image: port,
+    alt: "A line of container cranes and stacked shipping containers on the horizon under a lilac twilight sky, with dry grassland in front.",
+    focal: [45, 62],
+    color: "#716b7e",
+    credit: {
+      artist: "Trougnouf",
+      licence: "CC BY 4.0",
+      licenceUrl: "https://creativecommons.org/licenses/by/4.0",
+      source: "https://commons.wikimedia.org/wiki/File:Container_cranes_at_the_MPET-_MSC_PSA_European_Terminal_in_Port_of_Antwerp_(Kieldrecht,_Belgium)_during_the_sunset_civil_twilight_(DSCF3904).jpg",
+      title: "Container cranes at the MPET- MSC PSA European Terminal in Port of Antwerp (Kieldrecht, Belgium) during the sunset civil twilight (DSCF3904)",
+      changes: "Cropped.",
+    },
+  },
+  exchange: {
+    id: "exchange",
+    image: exchange,
+    alt: "Two silhouetted passers-by stand before a glowing blue electronic board showing world stock indices at night.",
+    focal: [47, 47],
+    color: "#131724",
+    credit: {
+      artist: "Kondo Atsushi",
+      licence: "CC BY-SA 2.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+      source: "https://commons.wikimedia.org/wiki/File:Shinko_Securities%27s_electronic_stock_board_nearby_Yaesu_side_of_Tokyo_Station_in_March_2009.jpg",
+      title: "Shinko Securities's electronic stock board nearby Yaesu side of Tokyo Station in March 2009",
+      changes: "Cropped.",
+    },
+  },
+  singapore: {
+    id: "singapore",
+    image: singapore,
+    alt: "The lotus-shaped ArtScience Museum on Singapore's Marina Bay with the financial district's towers behind.",
+    focal: [48, 43],
+    color: "#878c8c",
+    credit: {
+      artist: "Basile Morin",
+      licence: "CC BY-SA 4.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+      source: "https://commons.wikimedia.org/wiki/File:ArtScience_Museum,_Marina_Bay_Sands,_Singapore.jpg",
+      title: "ArtScience Museum, Marina Bay Sands, Singapore",
+      changes: "Cropped.",
+    },
+  },
+  cash: {
+    id: "cash",
+    image: cash,
+    alt: "An extreme close-up of the engraved eyes on a US five-dollar bill, showing fine printed lines on pink-tinted paper.",
+    focal: [49, 50],
+    color: "#a79691",
+    credit: {
+      artist: "LASZLO ILYES from Cleveland, Ohio, USA",
+      licence: "CC BY 2.0",
+      licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+      source: "https://commons.wikimedia.org/wiki/File:It%27s_Abe..._Honest_(6763655377).jpg",
+      title: "It's Abe... Honest (6763655377)",
+      changes: "Cropped.",
+    },
+  },
+  copperMine: {
+    id: "copper-mine",
+    image: copperMine,
+    alt: "Terraced walls of a vast open-pit copper mine curving beneath a clear blue desert sky.",
+    focal: [50, 54],
+    color: "#85949f",
+    credit: {
+      artist: "Diego Delso",
+      licence: "CC BY-SA 4.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+      source: "https://commons.wikimedia.org/wiki/File:Mina_de_Chuquicamata,_Calama,_Chile,_2016-02-01,_DD_110-112_PAN.JPG",
+      title: "Mina de Chuquicamata, Calama, Chile, 2016-02-01, DD 110-112 PAN",
       changes: "Cropped.",
     },
   },

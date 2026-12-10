@@ -1,0 +1,57 @@
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Phones: stacked, a hairline between each pair. */
+.row li + li {
+  margin-block-start: 16px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--rule);
+}
+
+/* Tablets: four go two by two, three go side by side. Vertical hairlines sit in the gutters. */
+@media (width >= 48em) {
+  .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px var(--gutter);
+  }
+
+  .row[data-columns="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .row li {
+    position: relative;
+  }
+
+  .row li + li {
+    margin-block-start: 0;
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+
+  .row li:nth-child(even)::before,
+  .row[data-columns="3"] li + li::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--gutter) / -2);
+    border-inline-start: 1px solid var(--rule);
+  }
+}
+
+/* Desktop: all in one row. */
+@media (width >= 64em) {
+  .row[data-columns="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .row li + li::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--gutter) / -2);
+    border-inline-start: 1px solid var(--rule);
+  }
+}

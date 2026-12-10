@@ -1,0 +1,92 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 28px;
+}
+
+.chart {
+  --chart-ratio: 2.1 / 1;
+  --chart-ratio-narrow: 5 / 4;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 6px;
+  align-content: start;
+  min-inline-size: 0;
+}
+
+.headline {
+  max-inline-size: 22em;
+}
+
+.figure {
+  margin-block-start: 14px;
+}
+
+.table {
+  min-inline-size: 0;
+}
+
+/* The stories behind the moves: ruled rows on phones and tablets. */
+.stories {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-block-start: 24px;
+  padding-block-start: 20px;
+  border-block-start: 1px solid var(--rule);
+}
+
+.stories li + li {
+  margin-block-start: 16px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--rule);
+}
+
+/* Desktop: chart on seven columns, table on five, a vertical hairline between; the two stories side by side. */
+@media (width >= 64em) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .chart {
+    grid-column: span 7;
+  }
+
+  .table {
+    position: relative;
+    grid-column: span 5;
+  }
+
+  .table::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--gutter) / -2);
+    border-inline-start: 1px solid var(--rule);
+  }
+
+  .stories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    margin-block-start: 28px;
+    padding-block-start: 24px;
+  }
+
+  .stories li {
+    position: relative;
+  }
+
+  .stories li + li {
+    margin-block-start: 0;
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+
+  .stories li + li::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--gutter) / -2);
+    border-inline-start: 1px solid var(--rule);
+  }
+}

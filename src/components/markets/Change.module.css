@@ -1,7 +1,7 @@
 .change {
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.3em;
+  align-items: center;
+  gap: 4px;
   font-variant-numeric: tabular-nums lining-nums;
   white-space: nowrap;
 }
@@ -14,9 +14,11 @@
   color: var(--down);
 }
 
-.glyph {
-  font-size: 0.6em;
-  translate: 0 -0.15em;
+.mark {
+  flex: none;
+  inline-size: 0.62em;
+  block-size: auto;
+  fill: currentColor;
 }
 
 @media (forced-colors: active) {

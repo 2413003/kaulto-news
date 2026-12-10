@@ -37,7 +37,33 @@ export function instrument(id: string): Instrument {
   return found;
 }
 
-/** The five instruments in the strip under the header. */
-export const stripInstruments: readonly Instrument[] = ["spx", "sxxp", "us10y", "eurusd", "brent"].map(instrument);
+/** The six instruments in the ribbon under the masthead. */
+export const stripInstruments: readonly Instrument[] = ["spx", "sxxp", "nky", "us10y", "eurusd", "brent"].map(instrument);
+
+/** The markets table on the page: shares, then rates and currencies, then commodities. */
+export const tableInstruments: readonly Instrument[] = [
+  "spx",
+  "ftse",
+  "sxxp",
+  "nky",
+  "us10y",
+  "eurusd",
+  "brent",
+  "gold",
+].map(instrument);
+
+/**
+ * The day's move in the instrument's own units ("+28.62"), worked out from the
+ * last value and the percentage so the two columns can never disagree. Yields
+ * quote their move in basis points, which is what `changeText` already holds.
+ */
+export function netChange(item: Instrument): string {
+  if (item.changeText) return item.changeText;
+  const digits = item.value.split(".")[1]?.replace(/\D/g, "").length ?? 0;
+  const last = Number(item.value.replace(/[^0-9.]/g, ""));
+  const net = last - last / (1 + item.changePct / 100);
+  const sign = net > 0 ? "+" : net < 0 ? "−" : "";
+  return `${sign}${Math.abs(net).toLocaleString("en-GB", { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+}
 
 export const marketsAsOf = "As of 16:30 GMT · delayed 15 min";

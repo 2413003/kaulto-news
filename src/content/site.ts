@@ -9,23 +9,25 @@ export interface NavLink {
   href: string;
 }
 
-/** The six destinations in the header. Everything else lives in the menu. */
+/** The sections in the navigation row under the nameplate. Everything else lives in the menu. */
 export const primaryNav: readonly NavLink[] = [
   { label: "Markets", href: "/markets" },
   { label: "Economy", href: "/economy" },
   { label: "Companies", href: "/companies" },
   { label: "Technology", href: "/technology" },
+  { label: "Climate", href: "/climate" },
+  { label: "World", href: "/world" },
   { label: "Analysis", href: "/analysis" },
   { label: "Opinion", href: "/opinion" },
 ];
 
 export const moreNav: readonly NavLink[] = [
-  { label: "Insight", href: "/insight" },
   { label: "The Dossier", href: "/the-dossier" },
-  { label: "Climate", href: "/climate" },
-  { label: "World", href: "/world" },
+  { label: "Insight", href: "/insight" },
   { label: "Wealth", href: "/wealth" },
+  { label: "Markets data", href: "/markets/data" },
   { label: "Newsletters", href: "/newsletters" },
+  { label: "Photo credits", href: "/credits" },
 ];
 
 export const footerNav: readonly { title: string; links: readonly NavLink[] }[] = [
@@ -36,15 +38,17 @@ export const footerNav: readonly { title: string; links: readonly NavLink[] }[] 
       { label: "Economy", href: "/economy" },
       { label: "Companies", href: "/companies" },
       { label: "Technology", href: "/technology" },
-      { label: "Opinion", href: "/opinion" },
+      { label: "Climate", href: "/climate" },
+      { label: "World", href: "/world" },
     ],
   },
   {
     title: "Analysis",
     links: [
       { label: "Analysis", href: "/analysis" },
-      { label: "Insight", href: "/insight" },
+      { label: "Opinion", href: "/opinion" },
       { label: "The Dossier", href: "/the-dossier" },
+      { label: "Insight", href: "/insight" },
       { label: "Chart of the day", href: "/insight/chart-of-the-day" },
       { label: "Markets data", href: "/markets/data" },
     ],
